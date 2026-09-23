@@ -290,7 +290,6 @@ Ejecuta las operaciones en segundo plano sin intervención manual directa:
 
 ## 10. Evidencias
 
-### 10.1 Documentación Técnica de Soporte
 - [Arquitectura Hexagonal y Puertos & Adaptadores](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/Hexagonal-Arquitecture.md): Detalle técnico del desacoplamiento en capas, flujo de datos y puertos de entrada/salida.
 - [Estructura y Funcionamiento de la Base de Datos](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/How-Work-DB.md): Explicación del modelo relacional en PostgreSQL/Supabase, claves primarias numéricas y validación de tokens JWT.
 - [Historial de Versiones y Cambios (Changelog)](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/CHANGELOG.md): Registro cronológico de implementaciones, mejoras y correcciones realizadas en el Sprint 1.
