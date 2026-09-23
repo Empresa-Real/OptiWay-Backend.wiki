@@ -1,5 +1,3 @@
-# SPRINT 1
-
 ## 1. Objetivo del Sprint
 Construir y desplegar el núcleo arquitectónico, administrativo y de seguridad de la plataforma OptiWay, permitiendo la autenticación de usuarios basada en roles (RBAC), el registro de tiendas comerciales y centros de distribución con sus zonas de cobertura, la catalogación de productos y el registro transaccional de ingresos de mercancía a centros de distribución con actualización automática de inventarios.
 
