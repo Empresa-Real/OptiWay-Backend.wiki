@@ -53,7 +53,7 @@ Proporcionar una solución digital integral que centralice el catálogo maestro 
 | **HU-18** | Registrar ingreso de mercancía al centro de distribución | 7. Inventario en CD | Ingreso de mercancía al CD | Encargado de CD | Must / 1 |
 | **HU-29** | Iniciar sesión según rol asignado | 12. Autenticación y seguridad | Autenticación y roles | Todos los roles | Must / 1 |
 
-![story-mapping.svg](./img/story-mapping.svg)
+![story-mapping.svg](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/story-mapping.svg)
 
 ---
 
@@ -182,15 +182,15 @@ Proporcionar una solución digital integral que centralice el catálogo maestro 
 
 | Pantalla | Mockup | Descripción | Historias Asociadas |
 |----------|:------:|-------------|:-------------------:|
-| **Inicio de Sesión** | ![loggin.png](./img/loggin.png) | Pantalla de autenticación y control de acceso seguro para usuarios corporativos según su rol (`ADMINISTRADOR`, `ENCARGADO_TIENDA`, `ENCARGADO_CD`, `PLANIFICADOR`). | HU-29 |
-| **Panel Admin: Gestión de Usuarios** | ![panel_admin_usuarios.png](./img/panel_admin_usuarios.png) | Vista administrativa para invitar/crear cuentas de usuario, asignar roles del sistema y vincular ubicaciones operativas asignadas. | HU-01, HU-02 |
-| **Panel Admin: Catálogo de Productos** | ![panel_admin_productos.png](./img/panel_admin_productos.png) | Interfaz para gestionar el catálogo maestro de artículos, registrando identificador, nombre, categoría y detalles. | HU-04 |
-| **Panel Admin: Gestión de Tiendas** | ![panel_admin_tiendas.png](./img/panel_admin_tiendas.png) | Módulo administrativo para dar de alta tiendas comerciales, asignar código identificador (`TND-XXXXXXXX`), dirección física y encargado. | HU-07, HU-02 |
-| **Panel Admin: Centros de Distribución** | ![panel_admin_centros_distribucion.png](./img/panel_admin_centros_distribucion.png) | Módulo de configuración de centros de distribución (`CD-XXXXXXXX`), capacidad volumétrica y delimitación de zona de cobertura de tiendas. | HU-09 |
-| **Consulta de Inventario en Tienda** | ![inventario_tienda.png](./img/inventario_tienda.png) | Vista exclusiva del Encargado de Tienda para consultar existencias locales, buscar por categoría/producto y monitorear alertas de stock mínimo. | HU-12 |
-| **Registro de Venta en Tienda** | ![registrar_venta_tienda.png](./img/registrar_venta_tienda.png) | Interfaz operativa de punto de venta donde el Encargado registra salidas de productos con descuento automático inmediato sobre el inventario. | HU-11 |
-| **Consulta de Inventario en CD** | ![inventario_centro_distribucion.png](./img/inventario_centro_distribucion.png) | Panel para que el Encargado de CD supervise el stock disponible para despacho hacia las tiendas asignadas a su cobertura. | HU-16 |
-| **Registro de Ingreso de Mercancía al CD** | ![registrar_ingreso_centro_distribucion.png](./img/registrar_ingreso_centro_distribucion.png) | Formulario de recepción física de lotes entrantes de mercancía al CD, registrando producto, cantidad, origen y fecha de asiento. | HU-18 |
+| **Inicio de Sesión** | ![loggin.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/loggin.png) | Pantalla de autenticación y control de acceso seguro para usuarios corporativos según su rol (`ADMINISTRADOR`, `ENCARGADO_TIENDA`, `ENCARGADO_CD`, `PLANIFICADOR`). | HU-29 |
+| **Panel Admin: Gestión de Usuarios** | ![panel_admin_usuarios.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/panel_admin_usuarios.png) | Vista administrativa para invitar/crear cuentas de usuario, asignar roles del sistema y vincular ubicaciones operativas asignadas. | HU-01, HU-02 |
+| **Panel Admin: Catálogo de Productos** | ![panel_admin_productos.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/panel_admin_productos.png) | Interfaz para gestionar el catálogo maestro de artículos, registrando identificador, nombre, categoría y detalles. | HU-04 |
+| **Panel Admin: Gestión de Tiendas** | ![panel_admin_tiendas.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/panel_admin_tiendas.png) | Módulo administrativo para dar de alta tiendas comerciales, asignar código identificador (`TND-XXXXXXXX`), dirección física y encargado. | HU-07, HU-02 |
+| **Panel Admin: Centros de Distribución** | ![panel_admin_centros_distribucion.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/panel_admin_centros_distribucion.png) | Módulo de configuración de centros de distribución (`CD-XXXXXXXX`), capacidad volumétrica y delimitación de zona de cobertura de tiendas. | HU-09 |
+| **Consulta de Inventario en Tienda** | ![inventario_tienda.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/inventario_tienda.png) | Vista exclusiva del Encargado de Tienda para consultar existencias locales, buscar por categoría/producto y monitorear alertas de stock mínimo. | HU-12 |
+| **Registro de Venta en Tienda** | ![registrar_venta_tienda.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/registrar_venta_tienda.png) | Interfaz operativa de punto de venta donde el Encargado registra salidas de productos con descuento automático inmediato sobre el inventario. | HU-11 |
+| **Consulta de Inventario en CD** | ![inventario_centro_distribucion.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/inventario_centro_distribucion.png) | Panel para que el Encargado de CD supervise el stock disponible para despacho hacia las tiendas asignadas a su cobertura. | HU-16 |
+| **Registro de Ingreso de Mercancía al CD** | ![registrar_ingreso_centro_distribucion.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/registrar_ingreso_centro_distribucion.png) | Formulario de recepción física de lotes entrantes de mercancía al CD, registrando producto, cantidad, origen y fecha de asiento. | HU-18 |
 
 ---
 
@@ -207,7 +207,7 @@ El modelo de dominio representa de manera sencilla la estructura y operación de
 - **Inventario:** Representa las existencias físicas de un producto en una ubicación concreta, controlando la cantidad actual y el umbral de stock mínimo.
 - **Ingreso de Mercancía:** Registra la entrada de nuevos lotes de productos a un centro de distribución desde proveedores externos, incrementando automáticamente el stock disponible.
 
-![Modelos de Dominio](./img/modelo_dominio.png)
+![Modelos de Dominio](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/modelo_dominio.png)
 
 ---
 
@@ -224,7 +224,7 @@ Para el diseño de clases del sistema se adoptaron las siguientes decisiones arq
 - **Encapsulación de Lógica en Servicios de Aplicación:**  
   Toda la orquestación, validación de reglas de negocio y control de permisos por rol reside en los servicios de aplicación (`UsuarioService`, `TiendaService`, `InventarioService`, `IngresoMercanciaService`), manteniendo los controladores REST ligeros y desacoplados.
 
-![Diagrama de Clases](./img/diagrama_clases.png)
+![Diagrama de Clases](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/diagrama_clases.png)
 
 ---
 
@@ -232,7 +232,7 @@ Para el diseño de clases del sistema se adoptaron las siguientes decisiones arq
 
 ### 8.1 Proceso Modelado
 
-![BPMN](./img/bpnm.png)
+![BPMN](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/bpnm.png)
 
 El flujo del **Sprint 1** modelado en el diagrama BPMN 2.0 se divide por módulos y carriles de responsabilidad (roles operativos):
 
@@ -290,9 +290,10 @@ Ejecuta las operaciones en segundo plano sin intervención manual directa:
 
 ## 10. Evidencias
 
-- [Arquitectura Hexagonal y Puertos & Adaptadores](./docs/Hexagonal-Arquitecture.md): Detalle técnico del desacoplamiento en capas, flujo de datos y puertos de entrada/salida.
-- [Estructura y Funcionamiento de la Base de Datos](./docs/How-Work-DB.md): Explicación del modelo relacional en PostgreSQL/Supabase, claves primarias numéricas y validación de tokens JWT.
-- [Historial de Versiones y Cambios (Changelog)](./docs/CHANGELOG.md): Registro cronológico de implementaciones, mejoras y correcciones realizadas en el Sprint 1.
-- [Registro de Tareas Pendientes y Deuda Técnica](./docs/pendientes.md): Control de requerimientos a desbloquear al inicio del Sprint 2.
+### 10.1 Documentación Técnica de Soporte
+- [Arquitectura Hexagonal y Puertos & Adaptadores](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/Hexagonal-Arquitecture.md): Detalle técnico del desacoplamiento en capas, flujo de datos y puertos de entrada/salida.
+- [Estructura y Funcionamiento de la Base de Datos](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/How-Work-DB.md): Explicación del modelo relacional en PostgreSQL/Supabase, claves primarias numéricas y validación de tokens JWT.
+- [Historial de Versiones y Cambios (Changelog)](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/CHANGELOG.md): Registro cronológico de implementaciones, mejoras y correcciones realizadas en el Sprint 1.
+- [Registro de Tareas Pendientes y Deuda Técnica](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/pendientes.md): Control de requerimientos a desbloquear al inicio del Sprint 2.
 - [Historial de Commits del Sprint 1](https://github.com/ema28pro/OptiWay-Backend/commits/main): Registro de confirmaciones de código y entregables en la rama principal.
 - [Repositorio Central en GitHub](https://github.com/ema28pro/OptiWay-Backend): Código fuente completo del backend.
