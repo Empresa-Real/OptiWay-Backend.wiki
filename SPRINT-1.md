@@ -3,10 +3,17 @@ Construir y desplegar el núcleo arquitectónico, administrativo y de seguridad 
 
 ## 2. Modelo Verbal
 
-### 2.1 Descripción del Problema
-Las compañías del sector retail compiten en entornos altamente dinámicos donde la oferta en los puntos de venta debe responder inmediatamente al comportamiento de la demanda. En la actualidad, la carencia de visibilidad integral sobre los niveles de inventario, las capacidades de almacenamiento y las asignaciones de responsables origina sobrecostos por sobrestock en ciertas sedes y quiebres de inventario en otras, deteriorando las ventas. Se necesita una plataforma unificada que garantice el control estricto de accesos, registre las ubicaciones logísticas y brinde trazabilidad confiable sobre la mercancía recibida.
+### 2.1 Descripción del Problema y Solución Propuesta
+
+Problema: Las empresas del sector retail sufren de sobrecostos por sobrestock en ciertas sedes y quiebres de inventario en otras, debido a la falta de visibilidad integral y control sobre los niveles de stock y ubicaciones.
+Solución Propuesta: Implementar un registro centralizado (Catálogo Maestro) con actualización de inventarios en tiempo real (descuentos por ventas e incrementos por ingresos), garantizando trazabilidad y consistencia.
+
+Problema: Falta de control de acceso y asignaciones poco claras de responsables operativos por sede.
+
+Solución Propuesta: Implementar una arquitectura de seguridad basada en roles (RBAC) mediante JWT, donde cada usuario tiene acceso exclusivo y restringido únicamente a las ubicaciones operativas (Tiendas o CDs) que le han sido asignadas.
 
 ### 2.2 Objetivo del Sistema
+
 Proporcionar una solución digital integral que centralice el catálogo maestro de productos, la infraestructura de distribución (CDs y tiendas) y los movimientos de recepción de mercancía, garantizando la consistencia de inventario por ubicación física y sentando las bases operativas para la reposición inteligente orientada a la demanda.
 
 ### 2.3 Alcance del Sprint 1
@@ -22,6 +29,33 @@ Proporcionar una solución digital integral que centralice el catálogo maestro 
 - **HU-18:** Registro de ingreso de mercancía al CD con incremento automático de inventario y registro del usuario responsable.
 - **HU-29:** Autenticación e inicio de sesión según rol asignado mediante JWT y verificación de permisos locales.
 
+### 2.4 Actores del Sistema (Nuevo)
+
+A continuación, se definen los actores involucrados, sus acciones principales y los flujos de información (entradas y salidas):
+
+Administrador:
+
+Acciones: Crear cuentas de usuario, asignar roles, gestionar el catálogo de productos, y registrar la infraestructura física (Tiendas y Centros de Distribución).
+
+Entradas: Datos personales de usuarios, información técnica de productos, direcciones y capacidades de ubicaciones logísticas.
+
+Salidas: Cuentas de usuario activas, correos de invitación, catálogo actualizado, identificadores únicos de sedes (TND-XXXX, CD-XXXX).
+
+Encargado de Tienda:
+
+Acciones: Registrar ventas al consumidor final y consultar la disponibilidad de inventario de su local asignado.
+
+Entradas: Identificador de producto a vender, cantidad solicitada, filtros de búsqueda de inventario.
+
+Salidas: Confirmación de registro de venta, descuento automático de stock local, alertas visuales de stock por debajo del mínimo.
+
+Encargado de Centro de Distribución (CD):
+
+Acciones: Registrar el ingreso físico de nueva mercancía y consultar el inventario global de su CD.
+
+Entradas: Datos de lote entrante (producto, cantidad, proveedor/origen), filtros de búsqueda de inventario.
+
+Salidas: Confirmación de recepción, incremento automático del inventario del CD, registro de trazabilidad (usuario y fecha de ingreso).
 ---
 
 ## 3. Story Mapping
@@ -53,7 +87,13 @@ Proporcionar una solución digital integral que centralice el catálogo maestro 
 | **HU-18** | Registrar ingreso de mercancía al centro de distribución | 7. Inventario en CD | Ingreso de mercancía al CD | Encargado de CD | Must / 1 |
 | **HU-29** | Iniciar sesión según rol asignado | 12. Autenticación y seguridad | Autenticación y roles | Todos los roles | Must / 1 |
 
+### 3.3 Tablero de Story Mapping
+
+Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94bnJDSzJUQ2tITUMzdUFYVVgyUWxwVXoybmNXRU1FbWxrZEtlVE1LZFBZNlQza1JBUU9FKzVWT2ZtbDMxZmtIaGg3RC8rZ1gxU0RmSW5NNVh1ZVMvOFJQc04xY0VpN1dKeFliRnJyZk1mZ0R6LzIzZThyQ1VNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=552866472788
+
 ![story-mapping.svg](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/story-mapping.svg)
+
+
 
 ---
 
