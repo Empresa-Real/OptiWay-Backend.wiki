@@ -10,7 +10,6 @@ OptiWay — Sistema de Optimización de Cadena de Suministro tipo Zara (Caso 7)
 - Daniel Duque Jiménez - Backend Developer  
 - Emanuel López Franco - Backend Developer  
 - Mateo Alejandro Ramírez Orozco - Backend Developer  
-- Mariana Tobón Torres - Backend Developer  
 
 **Docente:**  
 Grissa Vianney Maturana González
