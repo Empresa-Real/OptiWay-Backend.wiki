@@ -29,7 +29,7 @@ Proporcionar una solución digital integral que centralice el catálogo maestro 
 - **HU-18:** Registro de ingreso de mercancía al CD con incremento automático de inventario y registro del usuario responsable.
 - **HU-29:** Autenticación e inicio de sesión según rol asignado mediante JWT y verificación de permisos locales.
 
-### 2.4 Actores del Sistema (Nuevo)
+### 2.4 Actores del Sistema 
 
 A continuación, se definen los actores involucrados, sus acciones principales y los flujos de información (entradas y salidas):
 
@@ -56,6 +56,7 @@ Acciones: Registrar el ingreso físico de nueva mercancía y consultar el invent
 Entradas: Datos de lote entrante (producto, cantidad, proveedor/origen), filtros de búsqueda de inventario.
 
 Salidas: Confirmación de recepción, incremento automático del inventario del CD, registro de trazabilidad (usuario y fecha de ingreso).
+
 ---
 
 ## 3. Story Mapping
