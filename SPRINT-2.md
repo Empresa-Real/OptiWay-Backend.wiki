@@ -17,16 +17,18 @@ Implementar la administración integral del catálogo de productos mediante su c
 ## 1. Entrega 1 Corregida
 
 ### 1.1 Ajustes Realizados
-- **Reestructuración y Narrativa Continua del Modelo Verbal:** Se reescribió la descripción del problema y la solución eliminando fragmentaciones y referencias innecesarias. Se consolidó una secuencia operativa continua que detalla con claridad el ciclo integral de la cadena de suministro (Administrador configurando sedes y catálogo maestro $\rightarrow$ Encargado de CD recibiendo mercancía $\rightarrow$ Encargado de Tienda comercializando $\rightarrow$ Planificador Logístico supervisando inventarios consolidados).
-- **Estandarización de las 10 Historias de Usuario en Formato Gherkin:** Se reformularon por completo los criterios de aceptación de las 10 Historias de Usuario de la Entrega 1 bajo la sintaxis formal `Dado que / Cuando / Entonces / Y`, incorporando escenarios alternativos, validaciones de errores de entrada y especificación de respuestas ante condiciones inválidas.
+- **Reestructuración y Narrativa Continua del Modelo Verbal:** Se reescribió la descripción del problema y la solución eliminando fragmentaciones y referencias innecesarias. Se consolidó una secuencia operativa continua que detalla con claridad el ciclo integral de la cadena de suministro (Administrador configurando sedes y catálogo maestro $\rightarrow$ Encargado de CD recibiendo mercancía $\rightarrow$ Encargado de Tienda comercializando $\rightarrow$ Planificador Logístico supervisando inventarios consolidados). [Ver Modelo Verbal Corregido en la Wiki de Sprint 1](https://github.com/Empresa-Real/OptiWay-Backend/wiki/SPRINT-1#2-modelo-verbal).
+- **Estandarización de las 10 Historias de Usuario en Formato Gherkin:** Se reformularon por completo los criterios de aceptación de las 10 Historias de Usuario de la Entrega 1 bajo la sintaxis formal `Dado que / Cuando / Entonces / Y`, incorporando escenarios alternativos, validaciones de errores de entrada y especificación de respuestas ante condiciones inválidas. [Ver Historias de Usuario Corregidas en la Wiki de Sprint 1](https://github.com/Empresa-Real/OptiWay-Backend/wiki/SPRINT-1#4-historias-de-usuario).
 
 ### a. BPMN
 
-[Ver Diagrama BPMN Corregido en Miro](https://miro.com/welcomeonboard/VjJRRFI3b2srYzNRQnJaVjhFdXFmSWhwdUx4dXNnQWZzQ29sZ1JvK0FscXZ0dzNQYzg2WnpnSWozSzBsUWhJTmQzeThPYjVIQ1Q0a3hNSUVNMHg3YXpmSW5NNVh1ZVMvOFJQc04xY0VpN1hiT2pXdHRReGwrNFFlZk9jRmEvUEdNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=749595330002)
+- [Ver Diagrama BPMN Corregido en Miro](https://miro.com/welcomeonboard/VjJRRFI3b2srYzNRQnJaVjhFdXFmSWhwdUx4dXNnQWZzQ29sZ1JvK0FscXZ0dzNQYzg2WnpnSWozSzBsUWhJTmQzeThPYjVIQ1Q0a3hNSUVNMHg3YXpmSW5NNVh1ZVMvOFJQc04xY0VpN1hiT2pXdHRReGwrNFFlZk9jRmEvUEdNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=749595330002)
+- [Ver Sección BPMN Corregida en la Wiki de Sprint 1](https://github.com/Empresa-Real/OptiWay-Backend/wiki/SPRINT-1#8-bpmn)
 
 ### b. Diagrama de Clases
 
-[Ver Diagrama de Clases Corregido en Google Drive](https://drive.google.com/file/d/14rmADzFVwAlQljVRAL4ghsHQB1BOLU3l/view?usp=sharing)
+- [Ver Diagrama de Clases Corregido en Google Drive](https://drive.google.com/file/d/14rmADzFVwAlQljVRAL4ghsHQB1BOLU3l/view?usp=sharing)
+- [Ver Sección Diagrama de Clases Corregida en la Wiki de Sprint 1](https://github.com/Empresa-Real/OptiWay-Backend/wiki/SPRINT-1#7-diagrama-de-clases)
 
 
 
