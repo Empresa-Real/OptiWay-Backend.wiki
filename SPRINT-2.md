@@ -1,6 +1,7 @@
 # OptiWay — Sprint 2
 
 - **Video Sprint 2 Review (Demostración y Sustentación):** [Ver Video en YouTube](https://www.youtube.com/watch?v=yVJivGsKhH0)
+- **Credenciales de Desarrollo** [AQUI](https://github.com/Empresa-Real/OptiWay-Backend#credenciales-de-desarrollo-y-pruebas)
 - **Despliegues en Producción (Cloud):**
   - **Frontend Web:** [Opti-Way | SupplyCore (Vercel)](https://opti-way-frontend.vercel.app/)
   - **Backend API REST:** [OptiWay Backend (Render)](https://optiway-backend.onrender.com/)
@@ -22,6 +23,10 @@ Implementar la administración integral del catálogo de productos mediante su c
 ### a. BPMN
 
 [Ver Diagrama BPMN Corregido en Miro](https://miro.com/welcomeonboard/VjJRRFI3b2srYzNRQnJaVjhFdXFmSWhwdUx4dXNnQWZzQ29sZ1JvK0FscXZ0dzNQYzg2WnpnSWozSzBsUWhJTmQzeThPYjVIQ1Q0a3hNSUVNMHg3YXpmSW5NNVh1ZVMvOFJQc04xY0VpN1hiT2pXdHRReGwrNFFlZk9jRmEvUEdNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=749595330002)
+
+### b. Diagrama de Clases
+
+[Ver Diagrama de Clases Corregido en Google Drive](https://drive.google.com/file/d/14rmADzFVwAlQljVRAL4ghsHQB1BOLU3l/view?usp=sharing)
 
 
 
@@ -447,13 +452,11 @@ public record RegistrarVentaRequest(
 ## 10. Evidencias
 
 - **Tablero de Historias de Usuario (Azure DevOps):** [FabricaEscuela-EBP06 Team Stories Backlog - Boards](https://dev.azure.com/FabricaEscuela-2026-2/FabricaEscuela-EBP06/_backlogs/backlog/FabricaEscuela-EBP06%20Team/Stories)
-- **Historial de Commits y Pull Requests:** [Commits en la rama principal](https://github.com/ema28pro/OptiWay-Backend/commits/main)
 - **Diagrama de Procesos BPMN 2.0 Corregido:** [Tablero BPMN en Miro](https://miro.com/welcomeonboard/VjJRRFI3b2srYzNRQnJaVjhFdXFmSWhwdUx4dXNnQWZzQ29sZ1JvK0FscXZ0dzNQYzg2WnpnSWozSzBsUWhJTmQzeThPYjVIQ1Q0a3hNSUVNMHg3YXpmSW5NNVh1ZVMvOFJQc04xY0VpN1hiT2pXdHRReGwrNFFlZk9jRmEvUEdNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=749595330002)
+- **Diagrama de Clases Corregido:** [Ver en Google Drive](https://drive.google.com/file/d/14rmADzFVwAlQljVRAL4ghsHQB1BOLU3l/view?usp=sharing)
 - **Modelado de Arquitectura C4 (Nivel 1, 2 y 3 en Draw.io):** [DiagramasC4.drawio en Google Drive](https://drive.google.com/file/d/1rfxFvkIqRcNXxfIF_r7Iq6A61kQjzFl6/view)
 - **Diagrama de Actividades — Venta en Tienda HU-11:** [Diagrama de Actividades en Google Drive](https://drive.google.com/file/d/1MEAXFc90tVppYVzXYQL9C9dsA6cj3sDf)
-- **Diagrama de Componentes (UML):** [Ver en Google Drive (Carpeta Fábrica)](https://drive.google.com/drive/u/1/folders/1FA_bZSwWPEGeJ415NGEFkG6674hqIA2w)
-- **Diagrama de Despliegue:** [Ver en Google Drive (Carpeta Fábrica)](https://drive.google.com/drive/u/1/folders/1FA_bZSwWPEGeJ415NGEFkG6674hqIA2w)
-- **Carpeta de Entregables y Diagramas (Fábrica Escuela):** [Carpeta Fábrica en Google Drive](https://drive.google.com/drive/u/1/folders/1FA_bZSwWPEGeJ415NGEFkG6674hqIA2w)
+- **Diagrama de Componentes y Despliegue:** [Ver en Google Drive (Carpeta Fábrica)](https://drive.google.com/drive/u/1/folders/1FA_bZSwWPEGeJ415NGEFkG6674hqIA2w)
 - **Despliegues en Producción:**
   - **Frontend Web:** [Opti-Way | SupplyCore (Vercel)](https://opti-way-frontend.vercel.app/)
   - **Backend API REST:** [OptiWay Backend (Render)](https://optiway-backend.onrender.com/)
