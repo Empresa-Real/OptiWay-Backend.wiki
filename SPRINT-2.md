@@ -15,23 +15,13 @@ Implementar la administración integral del catálogo de productos mediante su c
 
 ## 1. Entrega 1 Corregida
 
-### 1.1 Ajustes Realizados y Justificación
-- **Subsanación documental del Sprint 1 (Modelo Verbal y Gherkin):** Se actualizó formalmente la página de la Entrega 1 (Sprint 1), incorporando en el Modelo Verbal la matriz de problemas vs. soluciones propuestas, la secuencia general de actividades logísticas y la tabla de actores con información de entrada y salida. Adicionalmente, se reformularon los criterios de aceptación de las 10 Historias de Usuario bajo el estándar formal Gherkin (`Escenario: ... Dado que / Cuando / Entonces / Y`), agregando flujos alternativos, validaciones de error e identificación de interfaces.
-- **Unificación del modelo de existencias físicas:** Se eliminó la duplicidad conceptual y de persistencia entre `InventarioTienda` e `InventarioCentroDistribucion`. Se consolidó una sola entidad y tabla de dominio `Inventario` sujeta a una regla de exclusividad de ubicación (`tiendaId` XOR `centroDistribucionId`), reduciendo dispersión lógica y facilitando la futura consolidación de stock multi-ubicación.
-- **Eliminación de fuga de dominio en la capa web:** Se erradicó la exposición directa de entidades de dominio en las respuestas REST. Se diseñaron e implementaron DTOs de respuesta dedicados e inmutables (`ProductoResponse`, `TiendaResponse`, `InventarioResponse`, `VentaResponse`, `UsuarioResponse`, `CentroDistribucionResponse`) en `application.port.in.dto`.
-- **Adopción de Records inmutables y Bean Validation:** Se migraron los POJOs mutables de entrada a `record` inmutables de Java (`CrearTiendaRequest`, `CrearCentroDistribucionRequest`, `CrearUsuarioRequest`, `RegistrarVentaRequest`, etc.) que incorporan validaciones declarativas (`@NotNull`, `@Positive`, `@NotBlank`) y transformaciones directas a comandos de aplicación (`toCommand()`).
-- **Estandarización de endpoints RESTful anidados:** Se refactorizaron las rutas planas desconectadas (`/api/ventas` y `/api/ingresos-mercancia`) hacia endpoints jerárquicos centrados en los recursos padre: `POST /api/tiendas/{id}/ventas` y `POST /api/centros-distribucion/{id}/ingresos`, eliminando controladores redundantes de un solo método.
-- **Centralización del control de acceso por sede física:** Se sustituyeron las validaciones ad-hoc de roles por el puerto `AuthorizationPort` y el catálogo `AuthorizedAction`, verificando que los encargados solo interactúen con su sede asignada y resolviendo la inyección contextual limpia del usuario mediante la anotación `@AuthUserId`.
-- **Estandarización semántica de errores HTTP y optimización JPA:** Se implementó `ApiExceptionHandler` para mapear de forma centralizada excepciones de negocio y de formato (`404 Not Found` en lugar de `400` para recursos inexistentes, `400 Bad Request` en español ante tipos de parámetros incorrectos), y se corrigieron consultas derivadas en JPA (`findByEncargado_Id`, etc.) evitando fallos de runtime `UnknownPathException` y eliminando problemas de consulta N+1.
+### 1.1 Ajustes Realizados
+- **Reestructuración y Narrativa Continua del Modelo Verbal:** Se reescribió la descripción del problema y la solución eliminando fragmentaciones y referencias innecesarias. Se consolidó una secuencia operativa continua que detalla con claridad el ciclo integral de la cadena de suministro (Administrador configurando sedes y catálogo maestro $\rightarrow$ Encargado de CD recibiendo mercancía $\rightarrow$ Encargado de Tienda comercializando $\rightarrow$ Planificador Logístico supervisando inventarios consolidados).
+- **Estandarización de las 10 Historias de Usuario en Formato Gherkin:** Se reformularon por completo los criterios de aceptación de las 10 Historias de Usuario de la Entrega 1 bajo la sintaxis formal `Dado que / Cuando / Entonces / Y`, incorporando escenarios alternativos, validaciones de errores de entrada y especificación de respuestas ante condiciones inválidas.
 
 ### a. BPMN
-El flujo de negocio modelado en el diagrama BPMN 2.0 consolida los procesos operativos y de control de acceso del sistema:
-- **Autenticación y Control de Acceso:** Validación de credenciales y asignación de contexto operativo según rol (Administrador, Encargado de Tienda, Encargado de CD).
-- **Configuración y Catálogo (Administrador):** Aprovisionamiento de sedes físicas (Tiendas y Centros de Distribución), asignación de encargados y registro de productos en el catálogo maestro.
-- **Operación en Tienda (Encargado de Tienda):** Registro transaccional de ventas en mostrador con validación en tiempo real de disponibilidad física y reducción de existencias.
-- **Operación en Centro de Distribución (Encargado de CD):** Recepción e ingreso de mercancía proveniente de proveedores y supervisión de existencias para abastecimiento.
 
-> 🔗 **Diagrama BPMN 2.0 Corregido (Tablero en Miro):** [Ver Diagrama BPMN en Miro](https://miro.com/welcomeonboard/VjJRRFI3b2srYzNRQnJaVjhFdXFmSWhwdUx4dXNnQWZzQ29sZ1JvK0FscXZ0dzNQYzg2WnpnSWozSzBsUWhJTmQzeThPYjVIQ1Q0a3hNSUVNMHg3YXpmSW5NNVh1ZVMvOFJQc04xY0VpN1hiT2pXdHRReGwrNFFlZk9jRmEvUEdNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=749595330002)
+[Ver Diagrama BPMN Corregido en Miro](https://miro.com/welcomeonboard/VjJRRFI3b2srYzNRQnJaVjhFdXFmSWhwdUx4dXNnQWZzQ29sZ1JvK0FscXZ0dzNQYzg2WnpnSWozSzBsUWhJTmQzeThPYjVIQ1Q0a3hNSUVNMHg3YXpmSW5NNVh1ZVMvOFJQc04xY0VpN1hiT2pXdHRReGwrNFFlZk9jRmEvUEdNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=749595330002)
 
 
 
