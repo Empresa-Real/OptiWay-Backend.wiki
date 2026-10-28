@@ -1,7 +1,8 @@
 ## 1. Objetivo del Sprint
 Construir y desplegar el núcleo arquitectónico, administrativo y de seguridad de la plataforma OptiWay, permitiendo la autenticación de usuarios basada en roles (RBAC), el registro de tiendas comerciales y centros de distribución con sus zonas de cobertura, la catalogación de productos y el registro transaccional de ingresos de mercancía a centros de distribución con actualización automática de inventarios.
 
-## 2. Modelo Verbal
+<a id="2-modelo-verbal"></a>
+## 2. Modelo Verbal (Editado)
 
 ### 2.1 Contexto del Negocio y Problema a Resolver
 Empresas del sector operan con cadenas de suministro altamente dinámicas donde la disponibilidad de productos en tiendas debe responder rápidamente a la demanda del mercado. La falta de visibilidad sobre inventarios, ventas y reposición genera exceso de stock en algunas tiendas y escasez en otras, impactando directamente las ventas.
@@ -99,7 +100,8 @@ A continuación, se definen los actores involucrados, sus acciones principales y
 
 ---
 
-## 4. Historias de Usuario
+<a id="4-historias-de-usuario"></a>
+## 4. Historias de Usuario (Editado)
 
 ### HU-01 — Crear cuenta de usuario y asignar rol
 **Como** Administrador del sistema  
@@ -316,7 +318,7 @@ A continuación, se definen los actores involucrados, sus acciones principales y
 |----------|:------:|-------------|:-------------------:|
 | **Inicio de Sesión** | ![loggin.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/loggin.png) | Pantalla de autenticación y control de acceso seguro para usuarios corporativos según su rol (`ADMINISTRADOR`, `ENCARGADO_TIENDA`, `ENCARGADO_CD`, `PLANIFICADOR`). | HU-29 |
 | **Panel Admin: Gestión de Usuarios** | ![panel_admin_usuarios.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/panel_admin_usuarios.png) | Vista administrativa para invitar/crear cuentas de usuario, asignar roles del sistema y vincular ubicaciones operativas asignadas. | HU-01, HU-02 |
-| **Panel Admin: Catálogo de Productos** | ![panel_admin_productos.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/panel_admin_productos.png) | Interfaz para gestionar el catálogo maestro de artículos, registrando identificador, nombre, categoría y detalles. | HU-04 |
+| **Panel Admin: Catálogo de Productos** | ![panel_admin_productos.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/panel_admin_productos.png) | Interfaz para gestionar el catálogo maestro de artículos, registrando identificador, nombre, categoría, precio, edición y activación/desactivación. | HU-04, HU-05, HU-06 |
 | **Panel Admin: Gestión de Tiendas** | ![panel_admin_tiendas.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/panel_admin_tiendas.png) | Módulo administrativo para gestionar y crear Tiendas. | HU-07, HU-02 |
 | **Panel Admin: Centros de Distribución** | ![panel_admin_centros_distribucion.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/panel_admin_centros_distribucion.png) | Módulo de configuración y gestion de centros de distribución. | HU-09 |
 | **Consulta de Inventario en Tienda** | ![inventario_tienda.png](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/inventario_tienda.png) | Vista exclusiva del Encargado de Tienda para consultar existencias locales, buscar por categoría/producto y monitorear alertas de stock mínimo. | HU-12 |
@@ -343,7 +345,8 @@ El modelo de dominio representa de manera sencilla la estructura y operación de
 
 ---
 
-## 7. Diagrama de Clases (Inicial)
+<a id="7-diagrama-de-clases"></a>
+## 7. Diagrama de Clases (Editado)
 
 ### 7.1 Justificación del Diseño
 
@@ -356,15 +359,23 @@ Para el diseño de clases del sistema se adoptaron las siguientes decisiones arq
 - **Encapsulación de Lógica en Servicios de Aplicación:**  
   Toda la orquestación, validación de reglas de negocio y control de permisos por rol reside en los servicios de aplicación (`UsuarioService`, `TiendaService`, `InventarioService`, `IngresoMercanciaService`), manteniendo los controladores REST ligeros y desacoplados.
 
-![Diagrama de Clases](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/diagrama_clases.png)
+### 7.2 Diagramas
+- **Versión Inicial:**  
+  ![Diagrama de Clases](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/diagrama_clases.png)
+- **Versión Corregida:**  
+  [Ver Diagrama de Clases Corregido en Google Drive](https://drive.google.com/file/d/14rmADzFVwAlQljVRAL4ghsHQB1BOLU3l/view?usp=sharing)
 
 ---
 
-## 8. BPMN
+<a id="8-bpmn"></a>
+## 8. BPMN (Editado)
+
+- **Versión Inicial:**  
+  ![BPMN](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/bpnm.png)
+- **Versión Corregida:**  
+  [Ver Diagrama BPMN 2.0 Corregido en Miro](https://miro.com/welcomeonboard/VjJRRFI3b2srYzNRQnJaVjhFdXFmSWhwdUx4dXNnQWZzQ29sZ1JvK0FscXZ0dzNQYzg2WnpnSWozSzBsUWhJTmQzeThPYjVIQ1Q0a3hNSUVNMHg3YXpmSW5NNVh1ZVMvOFJQc04xY0VpN1hiT2pXdHRReGwrNFFlZk9jRmEvUEdNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=749595330002)
 
 ### 8.1 Proceso Modelado
-
-![BPMN](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/bpnm.png)
 
 El flujo del **Sprint 1** modelado en el diagrama BPMN 2.0 se divide por módulos y carriles de responsabilidad (roles operativos):
 
@@ -427,6 +438,12 @@ Ejecuta las operaciones en segundo plano sin intervención manual directa:
 - **Historial de Commits del Sprint 1:** [Commits en la rama principal](https://github.com/ema28pro/OptiWay-Backend/commits/main)
 - **Tablero de Historias de Usuario (Azure DevOps):** [FabricaEscuela-EBP06 Team Stories Backlog - Boards](https://dev.azure.com/FabricaEscuela-2026-2/FabricaEscuela-EBP06/_backlogs/backlog/FabricaEscuela-EBP06%20Team/Stories)
 - **Tablero Interactivo de Story Mapping:** [Story Mapping en Miro](https://miro.com/app/board/uXjVHsAb4Ew=/)
+- **Diagrama de Procesos BPMN 2.0:**
+  - **Versión Inicial:** [Ver Imagen Original](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/bpnm.png)
+  - **Versión Corregida:** [Tablero BPMN 2.0 en Miro](https://miro.com/welcomeonboard/VjJRRFI3b2srYzNRQnJaVjhFdXFmSWhwdUx4dXNnQWZzQ29sZ1JvK0FscXZ0dzNQYzg2WnpnSWozSzBsUWhJTmQzeThPYjVIQ1Q0a3hNSUVNMHg3YXpmSW5NNVh1ZVMvOFJQc04xY0VpN1hiT2pXdHRReGwrNFFlZk9jRmEvUEdNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=749595330002)
+- **Diagrama de Clases:**
+  - **Versión Inicial:** [Ver Imagen Original](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/diagrama_clases.png)
+  - **Versión Corregida:** [Ver Diagrama de Clases Corregido en Google Drive](https://drive.google.com/file/d/14rmADzFVwAlQljVRAL4ghsHQB1BOLU3l/view?usp=sharing)
 - **Despliegues en Producción (Cloud):**
   - **Frontend Web:** [Opti-Way | SupplyCore (Vercel)](https://opti-way-frontend.vercel.app/)
   - **Backend API REST:** [OptiWay Backend (Render)](https://optiway-backend.onrender.com/)
