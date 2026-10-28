@@ -3,20 +3,50 @@ Construir y desplegar el núcleo arquitectónico, administrativo y de seguridad 
 
 ## 2. Modelo Verbal
 
-### 2.1 Descripción del Problema y Solución Propuesta
+### 2.1 Contexto del Negocio y Problema a Resolver
+Empresas del sector operan con cadenas de suministro altamente dinámicas donde la disponibilidad de productos en tiendas debe responder rápidamente a la demanda del mercado. La falta de visibilidad sobre inventarios, ventas y reposición genera exceso de stock en algunas tiendas y escasez en otras, impactando directamente las ventas.
 
-Problema: Las empresas del sector retail sufren de sobrecostos por sobrestock en ciertas sedes y quiebres de inventario en otras, debido a la falta de visibilidad integral y control sobre los niveles de stock y ubicaciones.
-Solución Propuesta: Implementar un registro centralizado (Catálogo Maestro) con actualización de inventarios en tiempo real (descuentos por ventas e incrementos por ingresos), garantizando trazabilidad y consistencia.
+Para resolver esto, la plataforma centraliza la información operativa clave (catálogo de productos, tiendas, centros de distribución, ventas y niveles de existencias), garantizando la disponibilidad de productos en tienda, reduciendo inventarios ociosos y sentando las bases para decisiones logísticas basadas en datos.
 
-Problema: Falta de control de acceso y asignaciones poco claras de responsables operativos por sede.
-
-Solución Propuesta: Implementar una arquitectura de seguridad basada en roles (RBAC) mediante JWT, donde cada usuario tiene acceso exclusivo y restringido únicamente a las ubicaciones operativas (Tiendas o CDs) que le han sido asignadas.
+| Problema Identificado | Causa Raíz | Solución en OptiWay |
+|-----------------------|------------|----------------------|
+| **Desbalance de inventario (sobrestock vs. escasez)** | Falta de visibilidad en tiempo real de existencias por tienda. | Centralización del inventario con consulta inmediata y alertas de stock mínimo. |
+| **Desconexión entre ventas y reposición** | Falta de captura inmediata del consumo en puntos de venta. | Registro de ventas en tienda con descuento atómico del inventario local. |
+| **Falta de trazabilidad en abastecimiento** | Ingresos de mercancía en bodega sin control formal de lotes. | Registro de recepción en centros de distribución con incremento automático de existencias. |
+| **Falta de planificación de distribución** | Sedes desarticuladas sin asignación de cobertura logística. | Registro de centros de distribución con zonas de cobertura hacia sus tiendas asociadas. |
 
 ### 2.2 Objetivo del Sistema
+Desarrollar una plataforma que gestione la información clave para la planificación de la cadena de suministro, optimizando la disponibilidad de productos en tienda, reduciendo inventarios ociosos y apoyando la toma de decisiones logísticas basada en datos.
 
-Proporcionar una solución digital integral que centralice el catálogo maestro de productos, la infraestructura de distribución (CDs y tiendas) y los movimientos de recepción de mercancía, garantizando la consistencia de inventario por ubicación física y sentando las bases operativas para la reposición inteligente orientada a la demanda.
+### 2.3 Modelo Verbal
 
-### 2.3 Alcance del Sprint 1
+El proceso comienza cuando el **administrador** entra al sistema, crea y gestiona a los usuarios con sus roles, registra los productos en el catálogo y da de alta las tiendas y centros de distribución asignando a sus encargados. Luego, el **encargado del centro de distribución** registra la mercancía que llega a la bodega para actualizar las existencias disponibles. En los puntos de venta, el **encargado de tienda** consulta los productos de su local y registra las ventas que realiza en el mostrador, descontando de inmediato las unidades del inventario. Con esta información al día, el **planificador** revisa el movimiento y los niveles de inventario en todas las sedes para decidir la reposición de productos entre bodegas y tiendas, evitando que falte o sobre mercancía.
+
+### 2.4 Actores del Sistema
+
+A continuación, se definen los actores involucrados, sus acciones principales y los flujos de información (entradas y salidas):
+
+- **Administrador:**
+  - **Acciones:** Crear cuentas de usuario, asignar roles, gestionar el catálogo de productos y registrar la infraestructura física (Tiendas y Centros de Distribución con sus zonas de cobertura).
+  - **Entradas:** Datos personales de usuarios, información técnica de productos, direcciones y capacidades de ubicaciones logísticas.
+  - **Salidas:** Cuentas de usuario activas, correos de invitación/acceso, catálogo maestro actualizado y códigos identificadores únicos de sedes (`TND-XXXXXXXX`, `CD-XXXXXXXX`).
+
+- **Encargado de Tienda:**
+  - **Acciones:** Registrar ventas al consumidor final y consultar la disponibilidad de inventario de su local asignado.
+  - **Entradas:** Identificador de producto a vender, cantidad solicitada, filtros de búsqueda de inventario.
+  - **Salidas:** Confirmación de registro de venta, descuento automático de stock local y alertas visuales de productos con existencias por debajo del mínimo.
+
+- **Encargado de Centro de Distribución (CD):**
+  - **Acciones:** Registrar el ingreso físico de nueva mercancía y consultar el inventario global de su CD.
+  - **Entradas:** Datos del lote entrante (producto, cantidad, proveedor/origen) y filtros de búsqueda de inventario.
+  - **Salidas:** Confirmación de recepción, incremento automático del inventario del CD y registro de trazabilidad con fecha y usuario responsable.
+
+- **Planificador:**
+  - **Acciones:** Consultar niveles de inventario consolidado en toda la red y analizar coberturas de abastecimiento.
+  - **Entradas:** Filtros de consulta por producto, tienda o centro de distribución.
+  - **Salidas:** Reporte y visualización de existencias consolidadas para coordinar la reposición de mercancía.
+
+### 2.5 Alcance del Sprint 1
 
 - **HU-01:** Creación de cuentas de usuario e invitación con asignación de roles de seguridad.
 - **HU-02:** Asignación y reasignación de encargados a tiendas y centros de distribución con validación estricta de rol.
@@ -28,34 +58,6 @@ Proporcionar una solución digital integral que centralice el catálogo maestro 
 - **HU-16:** Consulta de inventario exclusivo del centro de distribución con detección visual de stock mínimo.
 - **HU-18:** Registro de ingreso de mercancía al CD con incremento automático de inventario y registro del usuario responsable.
 - **HU-29:** Autenticación e inicio de sesión según rol asignado mediante JWT y verificación de permisos locales.
-
-### 2.4 Actores del Sistema 
-
-A continuación, se definen los actores involucrados, sus acciones principales y los flujos de información (entradas y salidas):
-
-Administrador:
-
-Acciones: Crear cuentas de usuario, asignar roles, gestionar el catálogo de productos, y registrar la infraestructura física (Tiendas y Centros de Distribución).
-
-Entradas: Datos personales de usuarios, información técnica de productos, direcciones y capacidades de ubicaciones logísticas.
-
-Salidas: Cuentas de usuario activas, correos de invitación, catálogo actualizado, identificadores únicos de sedes (TND-XXXX, CD-XXXX).
-
-Encargado de Tienda:
-
-Acciones: Registrar ventas al consumidor final y consultar la disponibilidad de inventario de su local asignado.
-
-Entradas: Identificador de producto a vender, cantidad solicitada, filtros de búsqueda de inventario.
-
-Salidas: Confirmación de registro de venta, descuento automático de stock local, alertas visuales de stock por debajo del mínimo.
-
-Encargado de Centro de Distribución (CD):
-
-Acciones: Registrar el ingreso físico de nueva mercancía y consultar el inventario global de su CD.
-
-Entradas: Datos de lote entrante (producto, cantidad, proveedor/origen), filtros de búsqueda de inventario.
-
-Salidas: Confirmación de recepción, incremento automático del inventario del CD, registro de trazabilidad (usuario y fecha de ingreso).
 
 ---
 
@@ -90,11 +92,10 @@ Salidas: Confirmación de recepción, incremento automático del inventario del 
 
 ### 3.3 Tablero de Story Mapping
 
-Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94bnJDSzJUQ2tITUMzdUFYVVgyUWxwVXoybmNXRU1FbWxrZEtlVE1LZFBZNlQza1JBUU9FKzVWT2ZtbDMxZmtIaGg3RC8rZ1gxU0RmSW5NNVh1ZVMvOFJQc04xY0VpN1dKeFliRnJyZk1mZ0R6LzIzZThyQ1VNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=552866472788
+- **Enlace al Tablero Interactivo:** [Ver Story Mapping en Miro](https://miro.com/app/board/uXjVHsAb4Ew=/)  
+- **Enlace de Invitación / Colaboración:** [Acceso de Colaborador al Tablero en Miro](https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94bnJDSzJUQ2tITUMzdUFYVVgyUWxwVXoybmNXRU1FbWxrZEtlVE1LZFBZNlQza1JBUU9FKzVWT2ZtbDMxZmtIaGg3RC8rZ1gxU0RmSW5NNVh1ZVMvOFJQc04xY0VpN1dKeFliRnJyZk1mZ0R6LzIzZThyQ1VNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=552866472788)
 
 ![story-mapping.svg](https://raw.githubusercontent.com/ema28pro/OptiWay-Backend/main/img/story-mapping.svg)
-
-
 
 ---
 
@@ -106,9 +107,19 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para que** cada persona del equipo acceda solo a las funciones que le corresponden.  
 
 #### Criterios de Aceptación
-- Dado que ingreso nombre, correo y un rol válido, cuando guardo, entonces el sistema crea el usuario y queda disponible para iniciar sesión con los permisos de ese rol.
-- El sistema no permite crear un usuario con un correo ya registrado; muestra error y no lo guarda.
-- Al crearse el usuario, el sistema envía la información de acceso al correo registrado.
+
+**Escenario 1: Creación exitosa de cuenta de usuario**
+- **Dado que** el Administrador se encuentra en el panel de gestión de usuarios
+- **Cuando** ingresa un nombre, un correo no registrado y selecciona un rol válido en el formulario
+- **Y** hace clic en el botón de guardar
+- **Entonces** el sistema crea la cuenta de usuario con estado activo
+- **Y** envía automáticamente la información de acceso al correo registrado.
+
+**Escenario 2: Intento de registro con correo ya existente (Flujo alternativo)**
+- **Dado que** el Administrador diligencia el formulario de nuevo usuario
+- **Cuando** ingresa un correo electrónico que ya se encuentra registrado
+- **Y** hace clic en el botón de guardar
+- **Entonces** el sistema rechaza la solicitud, muestra una alerta de error por correo duplicado y no guarda el registro.
 
 ---
 
@@ -118,9 +129,21 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para que** esa persona siempre opere solo sobre la ubicación que le corresponde.  
 
 #### Criterios de Aceptación
-- Puedo asignar una tienda a un usuario con rol Encargado de tienda; el sistema no permite asignarle un CD (ni viceversa), y muestra error si se intenta.
-- Un usuario puede quedar asignado a más de una ubicación; al iniciar sesión ve automáticamente todas las asignadas, sin tener que seleccionarlas.
-- Al reasignar a un usuario a otra ubicación, el sistema revoca de inmediato el acceso a la anterior y conserva su historial de acciones asociado a su nombre.
+
+**Escenario 1: Asignación de ubicación compatible con el rol**
+- **Dado que** el Administrador se encuentra en la pantalla de asignación de usuarios y selecciona un usuario con rol Encargado de tienda
+- **Cuando** selecciona una tienda comercial válida y guarda los cambios
+- **Entonces** el sistema vincula la tienda al usuario, permitiéndole visualizarla al iniciar sesión sin selección manual.
+
+**Escenario 2: Intento de asignación de ubicación incompatible (Flujo alternativo)**
+- **Dado que** el Administrador selecciona un usuario con rol Encargado de tienda
+- **Cuando** intenta asignarle un centro de distribución (o viceversa para un Encargado de CD)
+- **Entonces** el sistema bloquea la acción y muestra un mensaje de error por incompatibilidad entre el rol y el tipo de sede.
+
+**Escenario 3: Reasignación de sede operativa**
+- **Dado que** un Encargado ya tiene asignada una ubicación previa
+- **Cuando** el Administrador le asigna una nueva sede
+- **Entonces** el sistema revoca de inmediato los permisos sobre la sede anterior y preserva el historial de acciones asociado a su nombre.
 
 ---
 
@@ -130,10 +153,22 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para que** contar con un catálogo de referencia completo que se use en ventas, inventario y reportes.  
 
 #### Criterios de Aceptación
-- Dado que indico identificador, nombre y categoría (obligatorios), junto con precio y unidad de medida, cuando guardo, entonces el producto queda creado con estado "activo" y disponible en el catálogo.
-- El sistema no permite crear un producto con un identificador ya existente; muestra error y no lo crea.
-- Un usuario con rol distinto a Administrador no puede crear productos; el sistema bloquea la acción y muestra mensaje de permisos insuficientes.
-- **Requisito no funcional (seguridad):** Solo el Administrador del sistema puede crear o editar productos.
+
+**Escenario 1: Registro exitoso de producto en catálogo**
+- **Dado que** el Administrador se encuentra en el formulario del catálogo de productos
+- **Cuando** ingresa identificador único, nombre y categoría obligatorios, junto con precio y unidad de medida válidos
+- **Y** hace clic en el botón de guardar
+- **Entonces** el producto queda creado con estado "activo" y disponible en la tabla del catálogo.
+
+**Escenario 2: Intento de registro con identificador duplicado (Flujo alternativo)**
+- **Dado que** el Administrador diligencia los datos de un producto
+- **Cuando** ingresa un identificador que ya existe registrado en el catálogo maestro y pulsa guardar
+- **Entonces** el sistema no crea el producto y despliega una alerta de error indicando código duplicado.
+
+**Escenario 3: Intento de creación por usuario no autorizado (Flujo alternativo de seguridad)**
+- **Dado que** un usuario con rol distinto a Administrador intenta enviar una solicitud de creación de producto
+- **Cuando** el sistema procesa la petición
+- **Entonces** el sistema bloquea la acción y responde con mensaje de permisos insuficientes (HTTP 403).
 
 ---
 
@@ -143,8 +178,16 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para poder** asociarle usuarios, ventas e inventario.  
 
 #### Criterios de Aceptación
-- Dado que ingreso nombre, dirección y ciudad válidos, cuando guardo, entonces el sistema crea la tienda con un código único y estado "activa".
-- La dirección y la ciudad son obligatorias; si faltan, el sistema muestra error y no crea la tienda.
+
+**Escenario 1: Creación exitosa de tienda comercial**
+- **Dado que** el Administrador se encuentra en el módulo de gestión de tiendas
+- **Cuando** ingresa nombre, dirección y ciudad válidos en el formulario y pulsa guardar
+- **Entonces** el sistema crea la tienda con código autogenerado (`TND-XXXXXXXX`) y estado "activa".
+
+**Escenario 2: Omisión de datos obligatorios (Flujo alternativo)**
+- **Dado que** el Administrador está en el formulario de creación de tienda
+- **Cuando** deja en blanco los campos requeridos de dirección o ciudad y pulsa guardar
+- **Entonces** el sistema no crea la tienda y muestra un mensaje de validación indicando los campos faltantes.
 
 ---
 
@@ -154,9 +197,17 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para poder** asignarle despachos hacia esas tiendas.  
 
 #### Criterios de Aceptación
-- Dado que ingreso nombre, dirección y capacidad válidos, cuando guardo, entonces el sistema crea el CD con código único, disponible como origen de reposición.
-- La dirección es obligatoria; si falta, el sistema muestra error y no crea el CD.
-- Puedo asignarle al CD las tiendas que abastece (zona de cobertura); el sistema las considera al generar recomendaciones de reposición.
+
+**Escenario 1: Creación exitosa de centro de distribución con cobertura**
+- **Dado que** el Administrador está en el formulario de centros de distribución
+- **Cuando** ingresa nombre, dirección, capacidad válida y selecciona las tiendas que conforman su zona de cobertura
+- **Y** confirma el guardado
+- **Entonces** el sistema crea el CD con código autogenerado (`CD-XXXXXXXX`), disponible como origen de reposición para las tiendas asociadas.
+
+**Escenario 2: Falta de dirección requerida (Flujo alternativo)**
+- **Dado que** el Administrador diligencia el registro del centro de distribución
+- **Cuando** omite ingresar la dirección física obligatoria y pulsa guardar
+- **Entonces** el sistema detiene el proceso y muestra un mensaje de error indicando que la dirección es obligatoria.
 
 ---
 
@@ -166,9 +217,17 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para** mantener un historial que actualice el inventario y alimente el análisis de demanda.  
 
 #### Criterios de Aceptación
-- Dado que el producto tiene stock disponible, cuando registro la venta, entonces el sistema la guarda en el historial y descuenta la cantidad del inventario de mi tienda.
-- El sistema no permite registrar una venta por una cantidad mayor al stock disponible; muestra error y no la registra.
-- El inventario se actualiza de inmediato tras registrar la venta.
+
+**Escenario 1: Registro exitoso de venta con descuento de existencias**
+- **Dado que** el Encargado de Tienda se encuentra en la pantalla de venta y el producto seleccionado tiene stock suficiente en su tienda
+- **Cuando** ingresa la cantidad vendida y confirma la transacción
+- **Entonces** el sistema descuenta de inmediato la cantidad del inventario local de la tienda
+- **Y** registra la operación en el historial transaccional de ventas.
+
+**Escenario 2: Intento de venta con stock insuficiente (Flujo alternativo)**
+- **Dado que** el inventario del producto en la tienda es menor a la cantidad solicitada
+- **Cuando** el Encargado intenta registrar la venta
+- **Entonces** el sistema bloquea la transacción, despliega la alerta "Stock insuficiente" y no modifica el inventario.
 
 ---
 
@@ -178,9 +237,16 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para** identificar stock bajo o excedente y anticipar necesidades de reposición.  
 
 #### Criterios de Aceptación
-- El sistema resalta visualmente los productos por debajo del mínimo definido.
-- Puedo buscar/filtrar productos por nombre, categoría o identificador.
-- No puedo ver el inventario de tiendas distintas a la(s) mía(s) asignada(s); el sistema bloquea el acceso y muestra mensaje de permisos.
+
+**Escenario 1: Consulta y filtrado de existencias en tienda propia**
+- **Dado que** el Encargado de Tienda accede a la pantalla de inventario de su sede
+- **Cuando** visualiza el listado o aplica filtros por nombre, categoría o identificador
+- **Entonces** el sistema muestra las existencias actuales y resalta visualmente los productos que se encuentran por debajo del stock mínimo.
+
+**Escenario 2: Restricción de acceso a otras tiendas (Flujo alternativo)**
+- **Dado que** el Encargado de Tienda intenta consultar el inventario de una tienda distinta a la que tiene asignada
+- **Cuando** realiza la solicitud
+- **Entonces** el sistema bloquea la consulta y muestra una alerta de permisos insuficientes.
 
 ---
 
@@ -190,8 +256,16 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para** saber qué tengo disponible para despachar.  
 
 #### Criterios de Aceptación
-- El sistema resalta visualmente los productos por debajo del mínimo definido.
-- No puedo ver el inventario de otro CD distinto al mío; el sistema bloquea el acceso y muestra mensaje de permisos.
+
+**Escenario 1: Consulta de existencias en bodega propia**
+- **Dado que** el Encargado de CD accede a la pantalla de inventario de su centro
+- **Cuando** visualiza el catálogo de existencias
+- **Entonces** el sistema despliega las existencias disponibles para despacho y resalta los artículos bajo el umbral mínimo definido.
+
+**Escenario 2: Restricción de acceso a otros centros (Flujo alternativo)**
+- **Dado que** el Encargado intenta ver el inventario de un centro de distribución no asignado
+- **Cuando** solicita la información
+- **Entonces** el sistema deniega el acceso y muestra mensaje de permisos no autorizados.
 
 ---
 
@@ -201,8 +275,17 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para** mantener actualizado el inventario disponible para despachar hacia las tiendas.  
 
 #### Criterios de Aceptación
-- Al registrar un ingreso indicando producto, cantidad y origen, el sistema suma la cantidad al inventario del CD y deja constancia con fecha y usuario responsable.
-- El sistema no permite registrar una cantidad en cero o negativa; muestra error y no lo registra.
+
+**Escenario 1: Registro formal de lote entrante**
+- **Dado que** el Encargado de CD está en el formulario de recepción de mercancía
+- **Cuando** ingresa el producto, una cantidad positiva, el origen del lote y confirma el registro
+- **Entonces** el sistema suma la cantidad al inventario del CD
+- **Y** genera un registro de trazabilidad con fecha y usuario responsable.
+
+**Escenario 2: Cantidad no válida (Flujo alternativo)**
+- **Dado que** el Encargado ingresa una cantidad en cero o un valor negativo
+- **Cuando** hace clic en guardar el ingreso
+- **Entonces** el sistema rechaza la transacción y muestra un mensaje de error indicando que la cantidad debe ser mayor a cero.
 
 ---
 
@@ -212,8 +295,16 @@ Enlace al Tablero Interactivo: https://miro.com/welcomeonboard/UmFlc2tCMW9wUy94b
 **Para** acceder únicamente a las funciones y ubicaciones que corresponden a mi rol.  
 
 #### Criterios de Aceptación
-- Al iniciar sesión con credenciales válidas, el sistema me redirige al panel correspondiente a mi rol (Administrador, Encargado de tienda, Encargado de CD o Planificador).
-- Un usuario con rol Encargado (tienda o CD) no puede ver información de ubicaciones que no tiene asignadas.
+
+**Escenario 1: Inicio de sesión exitoso y redirección por rol**
+- **Dado que** el usuario se encuentra en la pantalla de inicio de sesión
+- **Cuando** ingresa su correo y contraseña válidos y pulsa ingresar
+- **Entonces** el sistema valida las credenciales mediante JWT y lo redirige al panel correspondiente a su rol (Administrador, Encargado de tienda, Encargado de CD o Planificador).
+
+**Escenario 2: Credenciales incorrectas (Flujo alternativo)**
+- **Dado que** el usuario ingresa datos erróneos en el formulario de inicio de sesión
+- **Cuando** pulsa ingresar
+- **Entonces** el sistema rechaza el acceso, muestra un mensaje de credenciales inválidas y permanece en la pantalla de inicio.
 
 ---
 
@@ -331,9 +422,19 @@ Ejecuta las operaciones en segundo plano sin intervención manual directa:
 
 ## 10. Evidencias
 
+### 10.1 Artefactos y Enlaces del Proyecto
+- **Repositorio Central en GitHub:** [https://github.com/ema28pro/OptiWay-Backend](https://github.com/ema28pro/OptiWay-Backend)
+- **Historial de Commits del Sprint 1:** [Commits en la rama principal](https://github.com/ema28pro/OptiWay-Backend/commits/main)
+- **Tablero de Historias de Usuario (Azure DevOps):** [FabricaEscuela-EBP06 Team Stories Backlog - Boards](https://dev.azure.com/FabricaEscuela-2026-2/FabricaEscuela-EBP06/_backlogs/backlog/FabricaEscuela-EBP06%20Team/Stories)
+- **Tablero Interactivo de Story Mapping:** [Story Mapping en Miro](https://miro.com/app/board/uXjVHsAb4Ew=/)
+- **Despliegues en Producción (Cloud):**
+  - **Frontend Web:** [Opti-Way | SupplyCore (Vercel)](https://opti-way-frontend.vercel.app/)
+  - **Backend API REST:** [OptiWay Backend (Render)](https://optiway-backend.onrender.com/)
+  - **Documentación Interactiva Swagger UI:** [https://optiway-backend.onrender.com/docs](https://optiway-backend.onrender.com/docs)
+- **Video de Sustentación de la Entrega 1:** [Video Sustentación Sprint 1 (Google Drive)](https://drive.google.com/file/d/1cdkTaWL7zi6Qt4mRqxKbV4EljZbeTnuY/view?usp=sharing)
+
+### 10.2 Documentación Técnica de Soporte
 - [Arquitectura Hexagonal y Puertos & Adaptadores](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/Hexagonal-Arquitecture.md): Detalle técnico del desacoplamiento en capas, flujo de datos y puertos de entrada/salida.
 - [Estructura y Funcionamiento de la Base de Datos](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/How-Work-DB.md): Explicación del modelo relacional en PostgreSQL/Supabase, claves primarias numéricas y validación de tokens JWT.
 - [Historial de Versiones y Cambios (Changelog)](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/CHANGELOG.md): Registro cronológico de implementaciones, mejoras y correcciones realizadas en el Sprint 1.
 - [Registro de Tareas Pendientes y Deuda Técnica](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/pendientes.md): Control de requerimientos a desbloquear al inicio del Sprint 2.
-- [Historial de Commits del Sprint 1](https://github.com/ema28pro/OptiWay-Backend/commits/main): Registro de confirmaciones de código y entregables en la rama principal.
-- [Repositorio Central en GitHub](https://github.com/ema28pro/OptiWay-Backend): Código fuente completo del backend.
