@@ -35,7 +35,7 @@ Implementar la administración integral del catálogo de productos mediante su c
 
 ## 2. HU del Sprint
 
-A continuación se detallan las 8 Historias de Usuario implementadas en el Sprint 2 (3 traídas del backlog anterior, 3 nuevas funcionalidades y 2 historias de seguridad), especificando sus criterios de aceptación en formato formal Gherkin e historias de abuso con su correspondiente estrategia de mitigación:
+A continuación se detallan las 8 Historias de Usuario implementadas en el Sprint 2 (3 traídas del backlog anterior, 3 nuevas funcionalidades y 2 historias de seguridad), especificando sus criterios de aceptación en formato formal Gherkin e historias de abuso con su correspondiente estrategia de mitigación.
 
 ### HU-03: Desactivar cuenta de usuario
 **Como** Administrador  
@@ -341,7 +341,7 @@ El diagrama de contexto ilustra los usuarios que interactúan con OptiWay y los 
 ### Nivel 2 – Contenedores
 El diagrama de contenedores detalla la topología de ejecución de alto nivel y los protocolos de comunicación entre aplicaciones:
 - **Single Page Application (Frontend Web):** Aplicación cliente ejecutada en el navegador web del usuario, desarrollada con HTML5, CSS y JavaScript moderno modular, que consume la API REST mediante llamadas HTTPS asíncronas con cabeceras Bearer JWT.
-- **OptiWay REST API (Backend Application):** Aplicación monolítica modular construida sobre **Java 21** y **Spring Boot 3.x**. Expone endpoints RESTful, valida identidades y permisos, ejecuta la lógica del dominio logístico y gestiona las transacciones.
+- **OptiWay REST API (Backend Application):** Aplicación monolítica modular construida sobre **Java 17** y **Spring Boot 4.1.1**. Expone endpoints RESTful, valida identidades y permisos, ejecuta la lógica del dominio logístico y gestiona las transacciones.
 - **Base de Datos Relacional (PostgreSQL):** Motor de base de datos relacional alojado en la nube que persiste esquemas de tiendas, CDs, productos, inventario unificado, ventas, ingresos de mercancía y auditoría de ediciones.
 - **Supabase Auth API:** Servicio en la nube consumido por el backend a través de endpoints administrativos HTTPS (Admin API) para el aprovisionamiento y sincronización de cuentas de usuario.
 
