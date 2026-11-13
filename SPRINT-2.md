@@ -291,7 +291,7 @@ public void descontarStock(int cantidad) {
 ## 5. Selección de Arquitectura
 
 ### 1. Arquitectura de Software Seleccionada
-Para el sistema **OptiWay**, orientado a la optimización de la cadena de suministro y reposición ágil en retail, se seleccionó una **Arquitectura Hexagonal** bajo un enfoque de **Monolito Modular**, construida sobre **Java 21** y **Spring Boot 3**.
+Para el sistema **OptiWay**, orientado a la optimización de la cadena de suministro y reposición ágil en retail, se seleccionó una **Arquitectura Hexagonal** bajo un enfoque de **Monolito Modular**, construida sobre **Java 17** y **Spring Boot 4.1.1**.
 
 La arquitectura organiza el sistema en capas con una estricta regla de dependencia unidireccional hacia el núcleo:
 - **Dominio (`domain`):** Contiene los modelos y reglas principales del negocio (`Inventario`, `Tienda`, `Producto`, `Venta`, `CentroDistribucion`, `Usuario`), como el control de existencias y la validación de sedes. No depende de frameworks ni de la base de datos.
