@@ -43,6 +43,8 @@
 <a id="2-entrega-1-y-2-corregida"></a>
 ## 2. Entrega 1 y 2 Corregida
 
+> **Requisito obligatorio (sin penalización):** Se deben aplicar **todas** las observaciones y recomendaciones previas de las Entregas 1 y 2.
+
 <a id="21-observaciones-de-retroalimentacion-atendidas"></a>
 ### 2.1 Observaciones de Retroalimentación Atendidas
 
@@ -120,7 +122,11 @@
 <a id="6-diagramas-de-secuencias"></a>
 ## 6. Diagramas de Secuencias
 
-> **Nota de rúbrica:** Se debe incluir **un diagrama de secuencias por cada HU del Sprint 3**, identificando los objetos principales que interactúan, utilizando sintaxis UML adecuada, detallando los métodos y mensajes enviados entre objetos, y asegurando que dichos métodos estén modelados en el **Diagrama de Clases**.
+> **Reglas de elaboración y rúbrica:**
+> - Incluir **un diagrama de secuencias por cada Historia de Usuario funcional del Sprint 3** (no del sistema completo).
+> - Identificar los objetos principales que interactúan, usando sintaxis UML adecuada.
+> - Detallar los **métodos concretos** y el **manejo de errores** (flujos alternativos / excepciones).
+> - **Consistencia obligatoria:** Todos los métodos que aparezcan en los diagramas de secuencia deben existir modelados en el **Diagrama de Clases**.
 
 ### 6.1 HU-XX — `(Nombre de la HU)`
 - **Escenario analizado:** *(Describir el caso de uso representado y los objetos principales participantes.)*
@@ -142,7 +148,12 @@
 <a id="7-maquina-de-estados"></a>
 ## 7. Máquina de Estados
 
-> **Nota de rúbrica:** Identificar por lo menos **un objeto interesante** del sistema, cumplir con la sintaxis y semántica UML adecuada (estado inicial, estados, transiciones, eventos/guardas, estado final) y modelar en el **Diagrama de Clases** las funciones que ejecutan los cambios de estado.
+> **Reglas de elaboración y rúbrica:**
+> - Mínimo **una máquina de estados por objeto/entidad interesante** del sistema (**NO** por historia de usuario).
+> - Usar el símbolo de estado estándar **UML 2.5** (con sus **tres divisiones**: nombre del estado, atributos/variables de estado y actividades internas `entry / do / exit`).
+> - **Sin objetos externos dentro del diagrama** (ej. no incluir objetos de notificación dentro de la máquina de estados).
+> - Incluir **estado inactivo** cuando aplique, **estados finales** tras los estados terminales (ej. completada y cancelada), **guardas explícitas** de confirmación (no basta con que llegue la hora/plazo; debe existir confirmación explícita), **tiempo máximo de confirmación** cuando aplique, y transiciones válidas desde estado **pendiente** (ej. permitir cancelación estando pendiente).
+> - Las funciones/métodos que ejecutan los cambios de estado deben quedar modelados en el **Diagrama de Clases**.
 
 ### 7.1 Entidad Analizada
 - **Objeto / Entidad seleccionada:** *(Ej. Orden de Reposición / Solicitud de Transferencia / Producto / Usuario)*
@@ -159,6 +170,8 @@
 
 <a id="8-aplicacion-de-patron-de-diseno"></a>
 ## 8. Aplicación de Patrón de Diseño
+
+> **Reglas de elaboración:** Reportar **un único patrón de diseño** pertinente al dominio, incluyendo: fragmento del Diagrama de Clases donde se aplicó, explicación técnica y evidencia de funcionamiento en el prototipo.
 
 ### 8.1 Patrón Seleccionado y Justificación
 - **Patrón de diseño elegido:** *(Ej. Strategy, Factory, State, Observer, Adapter, etc.)*
@@ -211,7 +224,12 @@
 <a id="11-casos-de-prueba"></a>
 ## 11. Casos de Prueba
 
-> **Nota de rúbrica:** Diseñar y ejecutar **por lo menos 3 casos de prueba por cada Historia de Usuario** del Sprint 3. Deben estar documentados en la plataforma (Azure DevOps) enlazados a su respectiva HU, con capturas de evidencia de ejecución y registro de corrección de novedades encontradas.
+> **Reglas de elaboración y rúbrica:**
+> - Diseñar **y ejecutar** por lo menos **3 casos de prueba por cada Historia de Usuario funcional del Sprint 3** (**las historias de seguridad HUS quedan excluidas**, ya que corresponden a la materia de Calidad).
+> - Documentar en **formato Gherkin** dentro de **Azure DevOps / Jira**, vinculados a su respectiva HU y con **capturas de evidencia** de ejecución.
+> - El **resultado esperado debe ser concreto y verificable** (evitar frases genéricas como *"el sistema notifica"*; especificar pantalla/endpoint, código HTTP y contenido exacto a validar).
+> - Se permite ejecutar únicamente contra el **backend (Swagger / Postman)** y apoyarse en generadores automáticos.
+> - Si algún caso falla durante la ejecución, **reportar el defecto** y documentar la corrección aplicada.
 
 ### 11.1 Matriz de Pruebas por Historia de Usuario
 
@@ -239,7 +257,7 @@
 | **Funcionalidad básica y flujos alternativos** | *(Verificar flujos principales y manejo de errores/alternativas en el prototipo.)* | *(Enlace / captura)* | Cumple / Pendiente |
 | **Persistencia en Base de Datos** | *(Verificar almacenamiento correcto en PostgreSQL/Supabase.)* | *(Captura BD / respuesta API)* | Cumple / Pendiente |
 | **Cambio de estado de un objeto del sistema** | *(Evidenciar transición real de estado en el prototipo según la Máquina de Estados.)* | *(Captura antes/después)* | Cumple / Pendiente |
-| **Cumplimiento integral del MVP** | *(Confirmar que todas las funcionalidades pactadas para el MVP están operativas.)* | *(Demo / Video Sprint 3)* | Cumple / Pendiente |
+| **Cumplimiento integral del MVP** | *(Confirmar que todas las funcionalidades pactadas para el MVP están operativas y se cumplen los objetivos del semestre.)* | *(Demo / Video Sprint 3)* | Cumple / Pendiente |
 
 ---
 
