@@ -507,7 +507,8 @@ private void validarCapacidadMaxima(CentroDistribucion cd, int cantidadIngreso) 
 
 - **Eliminación de duplicidad:** Las reglas de validación de cantidad y capacidad máxima del centro de distribución se concentran en métodos auxiliares reutilizables dentro del servicio y en la entidad CentroDistribucion, evitando repetir verificaciones de límites o inicialización de saldos en controladores o adaptadores. 
 - De forma similar, tiendasConTotal en ConsultarPatronesDemandaService centraliza el cálculo y la detección de empates en ambos extremos sin duplicar lógica de agregación.
-- *Principios SOLID aplicados en Sprint 3:
+
+- **Principios SOLID aplicados en Sprint 3:**
  
 -**SRP (Responsabilidad única):** Cada componente tiene un motivo de cambio claro: el controlador gestiona el transporte HTTP, IngresoMercanciaService coordina el caso de uso transaccional, los puertos definen contratos de dominio y los adaptadores/entidades encapsulan persistencia o reglas de estado.   
 
