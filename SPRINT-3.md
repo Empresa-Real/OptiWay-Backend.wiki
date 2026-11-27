@@ -412,7 +412,8 @@ Cliente / Caso de uso: IngresoMercanciaController / RegistrarIngresoUseCase (inv
 Fachada (Facade): IngresoMercanciaService (expone registrarIngreso(...) y coordina la secuencia de validación, autorización, control de capacidad, bloqueo/actualización de inventario y registro del ingreso).
 
 Subsistema / Puertos del dominio: puertos de repositorio/validación para Centro de Distribución, Autorización/Permisos, Producto, Inventario (con consulta bajo bloqueo pesimista e inicialización/guardado) y Registro de Ingreso.*
-- *(Insertar recorte o enlace al Diagrama de Clases donde se evidencia la estructura del patrón.)*
+
+- *https://drive.google.com/file/d/1tK_bwX7SKZo30Ns0zGU2M4BfPYkhio9g/view?usp=drive_link*
 
 ### 8.3 Evidencia de Implementación en Código
 
