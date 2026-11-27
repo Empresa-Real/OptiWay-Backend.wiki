@@ -529,12 +529,9 @@ Los informes completos de análisis de seguridad se encuentran almacenados en la
 
 ### 14.2 Diagramas Refinados (Sprints 1, 2 y 3)
 - **Modelo C4 Refinado (Contexto, Contenedores y Componentes — Daniel):**
-  - **Nivel 1 — Contexto:**  
-    [![C4-Contexto.png](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contexto.png)](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contexto.png)
-  - **Nivel 2 — Contenedores:**  
-    [![C4-Contenedores.png](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contenedores.png)](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contenedores.png)
-  - **Nivel 3 — Componentes Backend:**  
-    [![C4-Componentes-Backend.png](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Componentes-Backend.png)](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Componentes-Backend.png)
+  - **Nivel 1 — Contexto:** [C4-Contexto.png](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contexto.png)
+  - **Nivel 2 — Contenedores:** [C4-Contenedores.png](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contenedores.png)
+  - **Nivel 3 — Componentes Backend:** [C4-Componentes-Backend.png](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Componentes-Backend.png)
 - **Diagrama de Procesos BPMN 2.0 (Sprints 1, 2 y 3):** `(Insertar enlace)`
 - **Diagrama de Clases Refinado (SOLID, Patrones, Secuencias y Máquina de Estados) (Cristian):** `(Insertar enlace)`
 - **Diagrama de Componentes (Mateo):** `(Insertar enlace)`
