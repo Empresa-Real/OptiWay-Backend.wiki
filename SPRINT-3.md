@@ -401,15 +401,90 @@ A continuación se detallan las **10 Historias de Usuario** del Sprint 3 (**9 fu
 > **Reglas de elaboración:** Reportar **un único patrón de diseño** pertinente al dominio, incluyendo: fragmento del Diagrama de Clases donde se aplicó, explicación técnica y evidencia de funcionamiento en el prototipo.
 
 ### 8.1 Patrón Seleccionado y Justificación
-- **Patrón de diseño elegido:** *(Ej. Strategy, Factory, State, Observer, Adapter, etc.)*
-- **Justificación en el dominio de OptiWay:** *(Explicar por qué es pertinente para el problema que resuelve en el producto software.)*
+- **Patrón de diseño elegido:** *Patrón de diseño elegido: Fachada (Facade) —aplicado en IngresoMercanciaService.registrarIngreso(...)— con bloqueo pesimista (Pessimistic Lock) en la operación de inventario.*
+- **Justificación en el dominio de OptiWay:** *El registro de mercancía en un centro de distribución (CD) exige ejecutar en orden y de forma atómica varias reglas de negocio y consultas a distintos puertos del dominio antes de confirmar el ingreso: validar el CD, verificar la autorización del usuario/rol, comprobar la existencia del producto, controlar que la cantidad ingresada no supere la capacidad máxima del CD, obtener o inicializar el registro de inventario con bloqueo pesimista para evitar condiciones de carrera concurrentes, actualizar el saldo y persistir el movimiento de ingreso. Centralizar esta orquestación en IngresoMercanciaService.registrarIngreso evita que el controlador o el caso de uso acoplen directamente múltiples puertos o repitan validaciones dispersas, garantizando consistencia transaccional ante ingresos simultáneos.*
 
 ### 8.2 Modelado en el Diagrama de Clases
-- *(Describir los roles del patrón —interfaz, implementaciones concretas, contexto/cliente— adaptados al dominio.)*
+- *Roles del patrón adaptados al dominio:
+
+Cliente / Caso de uso: IngresoMercanciaController / RegistrarIngresoUseCase (invoca el punto único de entrada sin conocer las validaciones internas ni los detalles de bloqueo/persistencia).
+
+Fachada (Facade): IngresoMercanciaService (expone registrarIngreso(...) y coordina la secuencia de validación, autorización, control de capacidad, bloqueo/actualización de inventario y registro del ingreso).
+
+Subsistema / Puertos del dominio: puertos de repositorio/validación para Centro de Distribución, Autorización/Permisos, Producto, Inventario (con consulta bajo bloqueo pesimista e inicialización/guardado) y Registro de Ingreso.*
 - *(Insertar recorte o enlace al Diagrama de Clases donde se evidencia la estructura del patrón.)*
 
 ### 8.3 Evidencia de Implementación en Código
-*(Insertar fragmentos de código de las clases programadas consistentemente en el backend/prototipo.)*
+*@Service
+public class IngresoMercanciaService implements RegistrarIngresoUseCase {
+
+    private final CentroDistribucionPort centroDistribucionPort;
+    private final AutorizacionPort autorizacionPort;
+    private final ProductoPort productoPort;
+    private final InventarioCdRepositoryPort inventarioCdRepositoryPort;
+    private final IngresoMercanciaRepositoryPort ingresoMercanciaRepositoryPort;
+
+    public IngresoMercanciaService(
+            CentroDistribucionPort centroDistribucionPort,
+            AutorizacionPort autorizacionPort,
+            ProductoPort productoPort,
+            InventarioCdRepositoryPort inventarioCdRepositoryPort,
+            IngresoMercanciaRepositoryPort ingresoMercanciaRepositoryPort) {
+        this.centroDistribucionPort = centroDistribucionPort;
+        this.autorizacionPort = autorizacionPort;
+        this.productoPort = productoPort;
+        this.inventarioCdRepositoryPort = inventarioCdRepositoryPort;
+        this.ingresoMercanciaRepositoryPort = ingresoMercanciaRepositoryPort;
+    }
+
+    @Override
+    @Transactional
+    public IngresoMercanciaResponse registrarIngreso(RegistrarIngresoCommand command) {
+        // 1. Validación de entrada y existencia del Centro de Distribución
+        validarCantidad(command.cantidad());
+        CentroDistribucion cd = centroDistribucionPort.buscarPorIdOrThrow(command.centroDistribucionId());
+
+        // 2. Autorización sobre el Centro de Distribución
+        autorizacionPort.autorizarIngresoEnCd(command.usuarioId(), cd.getId());
+
+        // 3. Existencia del producto
+        Producto producto = productoPort.buscarPorIdOrThrow(command.productoId());
+
+        // 4. Control de capacidad máxima del CD
+        validarCapacidadMaxima(cd, command.cantidad());
+
+        // 5. Lectura con bloqueo pesimista, inicialización si no existe y actualización de saldo
+        InventarioCd inventario = inventarioCdRepositoryPort
+                .findByCdIdAndProductoIdForUpdate(cd.getId(), producto.getId())
+                .orElseGet(() -> InventarioCd.inicializar(cd.getId(), producto.getId(), 0));
+
+        inventario.sumarCantidad(command.cantidad());
+        InventarioCd inventarioActualizado = inventarioCdRepositoryPort.save(inventario);
+
+        // 6. Registro del movimiento de ingreso
+        IngresoMercancia ingreso = IngresoMercancia.crear(
+                cd.getId(),
+                producto.getId(),
+                command.cantidad(),
+                command.usuarioId()
+        );
+        IngresoMercancia ingresoGuardado = ingresoMercanciaRepositoryPort.guardar(ingreso);
+
+        return IngresoMercanciaResponse.from(ingresoGuardado, inventarioActualizado);
+    }
+
+    private void validarCantidad(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad de ingreso debe ser mayor que cero");
+        }
+    }
+
+    private void validarCapacidadMaxima(CentroDistribucion cd, int cantidadIngreso) {
+        if (!cd.soportaIngreso(cantidadIngreso)) {
+            throw new IllegalStateException("El ingreso supera la capacidad máxima del centro de distribución");
+        }
+    }
+}*
 
 ```java
 // Insertar fragmento representativo del patrón de diseño implementado
