@@ -401,13 +401,13 @@ https://drive.google.com/file/d/1WiY0dnwesiuLOwtfea1d-UN-QMzBvaUW/view?usp=shari
 **Estados finales ([*]) desde estados terminales:** COMPLETADA y CANCELADA actúan como estados terminales del ciclo de vida y transicionan hacia el pseudostado final ([*])*
 
 - **Funciones de cambio de estado agregadas al Diagrama de Clases:**
- - `metodoCambioEstado1()` — *confirmar() — (PENDIENTE $\rightarrow$ APROBADA)*
- - `metodoCambioEstado2()` — *cancelar() — (PENDIENTE $\rightarrow$ CANCELADA)*
- - `metodoCambioEstado3()`  — *vencerPlazo() — (PENDIENTE $\rightarrow$ VENCIDA)*
- - `metodoCambioEstado4()`  —*desactivar() — (PENDIENTE $\rightarrow$ INACTIVA)*  
- - `metodoCambioEstado5()`  —*activar() — (INACTIVA $\rightarrow$ PENDIENTE)*
- - `metodoCambioEstado6()`  —*reactivar() — (VENCIDA $\rightarrow$ PENDIENTE)*
- - `metodoCambioEstado7()` —*completarRecepcion() — (APROBADA $\rightarrow$ COMPLETADA)*
+ - `metodoCambioEstado1()` — *confirmar() — PENDIENTE $\rightarrow$ APROBADA*
+ - `metodoCambioEstado2()` — *cancelar() — PENDIENTE $\rightarrow$ CANCELADA*
+ - `metodoCambioEstado3()`  — *vencerPlazo() — PENDIENTE $\rightarrow$ VENCIDA*
+ - `metodoCambioEstado4()`  —*desactivar() — PENDIENTE $\rightarrow$ INACTIVA*  
+ - `metodoCambioEstado5()`  —*activar() — INACTIVA $\rightarrow$ PENDIENTE*
+ - `metodoCambioEstado6()`  —*reactivar() — VENCIDA $\rightarrow$ PENDIENTE*
+ - `metodoCambioEstado7()` —*completarRecepcion() — APROBADA $\rightarrow$ COMPLETADA*
 
 ### 7.2 Diagrama de Máquina de Estados
 - **Enlace al Diagrama:** https://drive.google.com/file/d/1PwIAFPJV-biujh5J_x5agmIdl_Coaqsg/view?usp=sharing
