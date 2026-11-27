@@ -415,79 +415,76 @@ Subsistema / Puertos del dominio: puertos de repositorio/validación para Centro
 - *(Insertar recorte o enlace al Diagrama de Clases donde se evidencia la estructura del patrón.)*
 
 ### 8.3 Evidencia de Implementación en Código
-*@Service
-public class IngresoMercanciaService implements RegistrarIngresoUseCase {
 
-    private final CentroDistribucionPort centroDistribucionPort;
-    private final AutorizacionPort autorizacionPort;
-    private final ProductoPort productoPort;
-    private final InventarioCdRepositoryPort inventarioCdRepositoryPort;
-    private final IngresoMercanciaRepositoryPort ingresoMercanciaRepositoryPort;
-
-    public IngresoMercanciaService(
-            CentroDistribucionPort centroDistribucionPort,
-            AutorizacionPort autorizacionPort,
-            ProductoPort productoPort,
-            InventarioCdRepositoryPort inventarioCdRepositoryPort,
-            IngresoMercanciaRepositoryPort ingresoMercanciaRepositoryPort) {
-        this.centroDistribucionPort = centroDistribucionPort;
-        this.autorizacionPort = autorizacionPort;
-        this.productoPort = productoPort;
-        this.inventarioCdRepositoryPort = inventarioCdRepositoryPort;
-        this.ingresoMercanciaRepositoryPort = ingresoMercanciaRepositoryPort;
-    }
-
-    @Override
-    @Transactional
-    public IngresoMercanciaResponse registrarIngreso(RegistrarIngresoCommand command) {
-        // 1. Validación de entrada y existencia del Centro de Distribución
-        validarCantidad(command.cantidad());
-        CentroDistribucion cd = centroDistribucionPort.buscarPorIdOrThrow(command.centroDistribucionId());
-
-        // 2. Autorización sobre el Centro de Distribución
-        autorizacionPort.autorizarIngresoEnCd(command.usuarioId(), cd.getId());
-
-        // 3. Existencia del producto
-        Producto producto = productoPort.buscarPorIdOrThrow(command.productoId());
-
-        // 4. Control de capacidad máxima del CD
-        validarCapacidadMaxima(cd, command.cantidad());
-
-        // 5. Lectura con bloqueo pesimista, inicialización si no existe y actualización de saldo
-        InventarioCd inventario = inventarioCdRepositoryPort
-                .findByCdIdAndProductoIdForUpdate(cd.getId(), producto.getId())
-                .orElseGet(() -> InventarioCd.inicializar(cd.getId(), producto.getId(), 0));
-
-        inventario.sumarCantidad(command.cantidad());
-        InventarioCd inventarioActualizado = inventarioCdRepositoryPort.save(inventario);
-
-        // 6. Registro del movimiento de ingreso
-        IngresoMercancia ingreso = IngresoMercancia.crear(
-                cd.getId(),
-                producto.getId(),
-                command.cantidad(),
-                command.usuarioId()
-        );
-        IngresoMercancia ingresoGuardado = ingresoMercanciaRepositoryPort.guardar(ingreso);
-
-        return IngresoMercanciaResponse.from(ingresoGuardado, inventarioActualizado);
-    }
-
-    private void validarCantidad(int cantidad) {
-        if (cantidad <= 0) {
-            throw new IllegalArgumentException("La cantidad de ingreso debe ser mayor que cero");
-        }
-    }
-
-    private void validarCapacidadMaxima(CentroDistribucion cd, int cantidadIngreso) {
-        if (!cd.soportaIngreso(cantidadIngreso)) {
-            throw new IllegalStateException("El ingreso supera la capacidad máxima del centro de distribución");
-        }
-    }
-}*
+**
 
 ```java
-// Insertar fragmento representativo del patrón de diseño implementado
+// private final CentroDistribucionPort centroDistribucionPort;
+private final AutorizacionPort autorizacionPort;
+private final ProductoPort productoPort;
+private final InventarioCdRepositoryPort inventarioCdRepositoryPort;
+private final IngresoMercanciaRepositoryPort ingresoMercanciaRepositoryPort;
+
+public IngresoMercanciaService(
+        CentroDistribucionPort centroDistribucionPort,
+        AutorizacionPort autorizacionPort,
+        ProductoPort productoPort,
+        InventarioCdRepositoryPort inventarioCdRepositoryPort,
+        IngresoMercanciaRepositoryPort ingresoMercanciaRepositoryPort) {
+    this.centroDistribucionPort = centroDistribucionPort;
+    this.autorizacionPort = autorizacionPort;
+    this.productoPort = productoPort;
+    this.inventarioCdRepositoryPort = inventarioCdRepositoryPort;
+    this.ingresoMercanciaRepositoryPort = ingresoMercanciaRepositoryPort;
+}
+
+@Override
+@Transactional
+public IngresoMercanciaResponse registrarIngreso(RegistrarIngresoCommand command) {
+    // 1. Validación de entrada y existencia del Centro de Distribución
+    validarCantidad(command.cantidad());
+    CentroDistribucion cd = centroDistribucionPort.buscarPorIdOrThrow(command.centroDistribucionId());
+
+    // 2. Autorización sobre el Centro de Distribución
+    autorizacionPort.autorizarIngresoEnCd(command.usuarioId(), cd.getId());
+
+    // 3. Existencia del producto
+    Producto producto = productoPort.buscarPorIdOrThrow(command.productoId());
+
+    // 4. Control de capacidad máxima del CD
+    validarCapacidadMaxima(cd, command.cantidad());
+
+    // 5. Lectura con bloqueo pesimista, inicialización si no existe y actualización de saldo
+    InventarioCd inventario = inventarioCdRepositoryPort
+            .findByCdIdAndProductoIdForUpdate(cd.getId(), producto.getId())
+            .orElseGet(() -> InventarioCd.inicializar(cd.getId(), producto.getId(), 0));
+
+    inventario.sumarCantidad(command.cantidad());
+    InventarioCd inventarioActualizado = inventarioCdRepositoryPort.save(inventario);
+
+    // 6. Registro del movimiento de ingreso
+    IngresoMercancia ingreso = IngresoMercancia.crear(
+            cd.getId(),
+            producto.getId(),
+            command.cantidad(),
+            command.usuarioId()
+    );
+    IngresoMercancia ingresoGuardado = ingresoMercanciaRepositoryPort.guardar(ingreso);
+
+    return IngresoMercanciaResponse.from(ingresoGuardado, inventarioActualizado);
+}
+
+private void validarCantidad(int cantidad) {
+    if (cantidad <= 0) {
+        throw new IllegalArgumentException("La cantidad de ingreso debe ser mayor que cero");
+    }
+}
+
+private void validarCapacidadMaxima(CentroDistribucion cd, int cantidadIngreso) {
+    if (!cd.soportaIngreso(cantidadIngreso)) {
+        throw new IllegalStateException("El ingreso supera la capacidad máxima del centro de distribución");
+    }
+}
 ```
 
 ### 8.4 Evidencia de Funcionamiento en el Prototipo
