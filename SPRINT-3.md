@@ -382,7 +382,7 @@ https://drive.google.com/file/d/1WiY0dnwesiuLOwtfea1d-UN-QMzBvaUW/view?usp=shari
 
 **Atributos del estado:** cantidadSolicitada, origenId, destinoId, fechaLimiteConfirmacion.
 
-**Actividades internas (UML 2.5): entry / registrarPendienteYPlazo(), do / esperarConfirmacionDentroDelPlazo(), exit / limpiarEsperaConfirmacion().
+**Actividades internas : entry / registrarPendienteYPlazo(), do / esperarConfirmacionDentroDelPlazo(), exit / limpiarEsperaConfirmacion().
 
 **PENDIENTE $\rightarrow$ APROBADA:** Evento confirmar() con guarda [confirmacionExplicita && ahora <= fechaLimiteConfirmacion && stockDisponible]. Requiere confirmación explícita dentro del plazo máximo; no basta con el paso del tiempo. Efecto: aprobar la orden, registrar responsable/fecha y habilitar el despacho/recepción.
 
