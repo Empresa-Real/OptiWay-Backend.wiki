@@ -10,8 +10,6 @@
 - **Tablero de Historias de Usuario (Azure DevOps):** [FabricaEscuela-EBP06 Team Stories Backlog](https://dev.azure.com/FabricaEscuela-2026-2/FabricaEscuela-EBP06/_backlogs/backlog/FabricaEscuela-EBP06%20Team/Stories)
 - **Repositorio en GitHub:** [OptiWay-Backend](https://github.com/Empresa-Real/OptiWay-Backend)
 
----
-
 ## Índice
 
 1. [Objetivo del Sprint](#1-objetivo-del-sprint)
@@ -369,6 +367,11 @@ A continuación se detallan las **10 Historias de Usuario** del Sprint 3 (**9 fu
 - **Enlace / Diagrama:** `(Insertar diagrama de secuencia HU-YY)`
 
 *(Replicar una subsección por cada Historia de Usuario del Sprint 3.)*
+
+### HU-21 — Aprobar, ajustar o rechazar una recomendación de reposición
+- **Enlace al Diagrama:** [Diagrama de Secuencia HU-21](https://drive.google.com/file/d/15l2BMIB5-MfzaF-rsZxvcaSUzCyF72ZO/view?usp=sharing)
+
+[![Diagrama de Secuencia HU-21](https://drive.google.com/uc?export=view&id=15l2BMIB5-MfzaF-rsZxvcaSUzCyF72ZO)](https://drive.google.com/file/d/15l2BMIB5-MfzaF-rsZxvcaSUzCyF72ZO/view?usp=sharing)
 
 ---
 
