@@ -52,12 +52,12 @@
 <a id="21-observaciones-de-retroalimentacion-atendidas"></a>
 ### 2.1 Observaciones de Retroalimentación Atendidas
 
-| Entrega | Observación de la Docente / Fábrica Escuela | Corrección Realizada | Estado | Enlace / Evidencia |
-|:-------:|---------------------------------------------|----------------------|:------:|--------------------|
-| Entrega 1 | *(Describir observación 1)* | *(Describir ajuste realizado)* | Pendiente / Corregido | *(Enlace)* |
-| Entrega 2 | **C4 Sintaxis:** Uso de líneas punteadas, símbolos no recomendados y falta de marco del sistema. | Se corrigió la sintaxis y notación C4 en PlantUML con marco del sistema en `docs/diagramas/c4/`. | Corregido | [C4-Contexto.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Contexto.svg) · [C4-Contexto.puml](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Contexto.puml) |
-| Entrega 2 | **C4 Contenedores:** Faltaban los actores en el diagrama y había problemas de notación. | Se agregaron los actores y se corrigió la notación en `C4-Contenedores.puml`. | Corregido | [C4-Contenedores.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Contenedores.svg) · [C4-Contenedores.puml](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Contenedores.puml) |
-| Entrega 2 | **C4 Componentes:** Problemas de notación y ausencia del módulo/contexto correspondiente. | Se actualizó el diagrama de componentes del backend en `C4-Componentes-Backend.puml`. | Corregido | [C4-Componentes-Backend.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Componentes-Backend.svg) · [C4-Componentes-Backend.puml](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Componentes-Backend.puml) |
+| Entrega | Observación de la Docente / Fábrica Escuela | Corrección Realizada | Evidencia |
+|:-------:|---------------------------------------------|----------------------|-----------|
+| Entrega 1 | *(Describir observación 1)* | *(Describir ajuste realizado)* | *(Enlace / imagen)* |
+| Entrega 2 | **C4 Sintaxis:** Uso de líneas punteadas, símbolos no recomendados y falta de marco del sistema. | Se corrigió la sintaxis, notación C4 y se agregó el marco del sistema. | ![C4-Contexto.svg](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contexto.svg) |
+| Entrega 2 | **C4 Contenedores:** Faltaban los actores en el diagrama y había problemas de notación. | Se agregaron los actores y se corrigió la notación del diagrama de contenedores. | ![C4-Contenedores.svg](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contenedores.svg) |
+| Entrega 2 | **C4 Componentes:** Problemas de notación y ausencia de detalle en componentes del backend. | Se actualizó el diagrama de componentes del backend con la notación C4 correcta. | ![C4-Componentes-Backend.svg](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Componentes-Backend.svg) |
 
 <a id="22-bpmn-actualizado-y-corregido"></a>
 ### 2.2 BPMN Actualizado y Corregido (Sprints 1, 2 y 3)
@@ -528,10 +528,13 @@ Los informes completos de análisis de seguridad se encuentran almacenados en la
 - **Video de Sustentación Sprint 3 (Daniel):** `(Insertar enlace)`
 
 ### 14.2 Diagramas Refinados (Sprints 1, 2 y 3)
-- **Modelo C4 Refinado (Sintaxis, Actores y Componentes — Daniel):**
-  - **Nivel 1 — Contexto:** [C4-Contexto.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Contexto.svg) ([fuente `.puml`](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Contexto.puml))
-  - **Nivel 2 — Contenedores:** [C4-Contenedores.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Contenedores.svg) ([fuente `.puml`](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Contenedores.puml))
-  - **Nivel 3 — Componentes Backend:** [C4-Componentes-Backend.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Componentes-Backend.svg) ([fuente `.puml`](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Componentes-Backend.puml))
+- **Modelo C4 Refinado (Contexto, Contenedores y Componentes — Daniel):**
+  - **Nivel 1 — Contexto:**  
+    ![C4-Contexto.svg](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contexto.svg)
+  - **Nivel 2 — Contenedores:**  
+    ![C4-Contenedores.svg](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Contenedores.svg)
+  - **Nivel 3 — Componentes Backend:**  
+    ![C4-Componentes-Backend.svg](https://raw.githubusercontent.com/Empresa-Real/OptiWay-Backend/main/docs/diagramas/imagenes/C4-Componentes-Backend.svg)
 - **Diagrama de Procesos BPMN 2.0 (Sprints 1, 2 y 3):** `(Insertar enlace)`
 - **Diagrama de Clases Refinado (SOLID, Patrones, Secuencias y Máquina de Estados) (Cristian):** `(Insertar enlace)`
 - **Diagrama de Componentes (Mateo):** `(Insertar enlace)`
