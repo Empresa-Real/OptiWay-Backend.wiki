@@ -500,10 +500,16 @@ private void validarCapacidadMaxima(CentroDistribucion cd, int cantidadIngreso) 
 ## 9. Uso de Código Limpio
 
 ### 9.1 Refactorización Final y Principios SOLID
-- **Nombres significativos:** *(Evidencia)*
-- **Métodos pequeños y enfocados:** *(Evidencia)*
-- **Eliminación de duplicidad:** *(Evidencia)*
-- **Principios SOLID aplicados en Sprint 3:** *(SRP, OCP, LSP, ISP, DIP)*
+- **Nombres significativos:*En IngresoMercanciaService.registrarIngreso(...) y sus auxiliares (validarCantidad, validarCapacidadMaxima, findByCdIdAndProductoIdForUpdate), el nombre de cada método y variable (capacidadMaxima, cantidadIngresada, nuevoSaldoCd, registradoPor) expresa la intención de negocio y el mecanismo técnico de bloqueo pesimista sin comentarios redundantes.* 
+*Asimismo, en el Sprint 3 se emplean identificadores explícitos como findByTiendaIdAndProductoIdForUpdate, buscarVentasPorProductoYTiendasEnPeriodo y obtenerPropuestaPendiente que reflejan el dominio de inventario, demanda y reposición.   *
+- **Métodos pequeños y enfocados:*registrarIngreso(...) actúa como orquestador de alto nivel de la transacción, delegando reglas puntuales a métodos privados acotados (validarCantidad y validarCapacidadMaxima) y comportamientos de dominio a las entidades (InventarioCd.sumarCantidad, IngresoMercancia.crear).* 
+*En los demás flujos del Sprint 3 se mantiene este mismo enfoque, separando validación de comandos (validarCommand), cálculo de totales por tienda (tiendasConTotal) y resolución de propuestas pendientes (obtenerPropuestaPendiente).   *
+- **Eliminación de duplicidad:*Las reglas de validación de cantidad y capacidad máxima del centro de distribución se concentran en métodos auxiliares reutilizables dentro del servicio y en la entidad CentroDistribucion, evitando repetir verificaciones de límites o inicialización de saldos en controladores o adaptadores.* *De forma similar, tiendasConTotal en ConsultarPatronesDemandaService centraliza el cálculo y la detección de empates en ambos extremos sin duplicar lógica de agregación.*
+- **Principios SOLID aplicados en Sprint 3:** *SRP (Responsabilidad única): Cada componente tiene un motivo de cambio claro: el controlador gestiona el transporte HTTP, IngresoMercanciaService coordina el caso de uso transaccional, los puertos definen contratos de dominio y los adaptadores/entidades encapsulan persistencia o reglas de estado.   
+OCP (Abierto/cerrado): Nuevos adaptadores de persistencia o reglas de validación encapsuladas en las entidades o puertos pueden incorporarse sin alterar la firma del caso de uso ni el contrato de entrada del controlador.
+LSP (Sustitución de Liskov): Cualquier implementación de los puertos (CentroDistribucionPort, AutorizacionPort, ProductoPort, InventarioCdRepositoryPort, IngresoMercanciaRepositoryPort, VentaRepositoryPort) puede sustituirse por su adaptador real o por un mock/fake en pruebas unitarias cumpliendo el contrato esperado sin romper el flujo.
+ISP (Segregación de interfaces): Los puertos de salida se definen por responsabilidad específica (autorización, consulta de CD, consulta de producto, gestión de inventario de CD, registro de ingreso o consulta de ventas) en lugar de forzar una interfaz monolítica con métodos que el servicio no necesita.
+DIP (Inversión de dependencias): IngresoMercanciaService depende de abstracciones (puertos e interfaces de caso de uso) inyectadas por constructor y no de implementaciones concretas de JPA ni detalles de infraestructura.*
 
 *(Insertar fragmentos de código representativos.)*
 
