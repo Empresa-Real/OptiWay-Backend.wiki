@@ -7,7 +7,7 @@
   - **Backend API REST:** [OptiWay Backend (Render)](https://optiway-backend.onrender.com/)
   - **Documentación Interactiva Swagger UI:** [https://optiway-backend.onrender.com/docs](https://optiway-backend.onrender.com/docs)
 - **Tablero de Historias de Usuario (Azure DevOps):** [FabricaEscuela-EBP06 Team Stories Backlog](https://dev.azure.com/FabricaEscuela-2026-2/FabricaEscuela-EBP06/_backlogs/backlog/FabricaEscuela-EBP06%20Team/Stories)
-- **Repositorio en GitHub:** [OptiWay-Backend](https://github.com/ema28pro/OptiWay-Backend)
+- **Repositorio en GitHub:** [OptiWay-Backend](https://github.com/Empresa-Real/OptiWay-Backend)
 
 ---
 
@@ -26,6 +26,10 @@
 8. [Aplicación de Patrón de Diseño](#8-aplicacion-de-patron-de-diseno)
 9. [Uso de Código Limpio y Principios SOLID](#9-uso-de-codigo-limpio)
 10. [Identificación de Vulnerabilidades del Sistema](#10-identificacion-de-vulnerabilidades-del-sistema)
+    - 10.1 [Análisis de Dependencias (SCA)](#101-analisis-de-dependencias-sca)
+    - 10.2 [Análisis Dinámico (DAST)](#102-analisis-dinamico-dast)
+    - 10.3 [Matriz de Hallazgos y Mitigación](#103-matriz-de-hallazgos-y-mitigacion)
+    - 10.4 [Evidencias de Seguridad](#104-evidencias-de-seguridad)
 11. [Casos de Prueba (Mínimo 3 por HU)](#11-casos-de-prueba)
 12. [Validación del MVP y Funcionalidad del Prototipo](#12-validacion-del-mvp)
 13. [Conclusiones Finales del Proyecto](#13-conclusiones-finales-del-proyecto)
@@ -51,7 +55,9 @@
 | Entrega | Observación de la Docente / Fábrica Escuela | Corrección Realizada | Estado | Enlace / Evidencia |
 |:-------:|---------------------------------------------|----------------------|:------:|--------------------|
 | Entrega 1 | *(Describir observación 1)* | *(Describir ajuste realizado)* | Pendiente / Corregido | *(Enlace)* |
-| Entrega 2 | *(Describir observación 2)* | *(Describir ajuste realizado)* | Pendiente / Corregido | *(Enlace)* |
+| Entrega 2 | **C4 Sintaxis:** Uso de líneas punteadas, símbolos no recomendados y falta de marco del sistema. | Se corrigió la sintaxis y notación C4 en PlantUML con marco del sistema en `docs/diagramas/c4/`. | Corregido | [C4-Contexto.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Contexto.svg) · [C4-Contexto.puml](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Contexto.puml) |
+| Entrega 2 | **C4 Contenedores:** Faltaban los actores en el diagrama y había problemas de notación. | Se agregaron los actores y se corrigió la notación en `C4-Contenedores.puml`. | Corregido | [C4-Contenedores.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Contenedores.svg) · [C4-Contenedores.puml](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Contenedores.puml) |
+| Entrega 2 | **C4 Componentes:** Problemas de notación y ausencia del módulo/contexto correspondiente. | Se actualizó el diagrama de componentes del backend en `C4-Componentes-Backend.puml`. | Corregido | [C4-Componentes-Backend.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Componentes-Backend.svg) · [C4-Componentes-Backend.puml](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Componentes-Backend.puml) |
 
 <a id="22-bpmn-actualizado-y-corregido"></a>
 ### 2.2 BPMN Actualizado y Corregido (Sprints 1, 2 y 3)
@@ -75,23 +81,243 @@
 <a id="3-historias-de-usuario-del-sprint-3"></a>
 ## 3. Historias de Usuario del Sprint 3
 
-> *(Listar cada HU / HUS abordada en el Sprint 3 con sus criterios de aceptación en formato Gherkin `Dado que / Cuando / Entonces / Y` para enlazarlas con sus diagramas de secuencia y casos de prueba.)*
+A continuación se detallan las **10 Historias de Usuario** del Sprint 3 (**9 funcionales** + **1 de accesibilidad**) en formato formal Gherkin (`Dado que / Cuando / Entonces / Y`), para su trazabilidad con los diagramas de secuencia y casos de prueba:
 
-### HU-XX: `(Título de la HU)`
-**Como** `(rol)`  
-**Quiero** `(funcionalidad)`  
-**Para** `(beneficio)`  
+---
+
+### HU-08: Desactivar tienda
+**Como** Administrador del sistema  
+**Quiero** desactivar una tienda  
+**Para** mantener actualizada la plataforma cuando esa tienda cierra o deja de operar, conservando su historial.  
 
 #### Criterios de Aceptación
-**Escenario 1: `(Flujo principal)`**
-- **Dado que** ...
-- **Cuando** ...
-- **Entonces** ...
+**Escenario 1: Desactivación exitosa de tienda sin órdenes en tránsito**
+- **Dado que** el Administrador está autenticado y selecciona una tienda activa que no tiene órdenes de reposición en tránsito
+- **Cuando** solicita desactivar la tienda (`activo = false`) mediante `PATCH /api/tiendas/{id}/estado`
+- **Entonces** el sistema cambia el estado de la tienda a `"Inactiva"` (`200 OK`)
+- **Y** conserva su historial de ventas e inventario sin permitir nuevas asignaciones.
 
-**Escenario 2: `(Flujo alternativo / validación)`**
-- **Dado que** ...
-- **Cuando** ...
-- **Entonces** ...
+**Escenario 2: Advertencia por órdenes de reposición en tránsito (Flujo alternativo)**
+- **Dado que** la tienda seleccionada posee órdenes de reposición en estado `EN_TRANSITO` o `ENVIADA`
+- **Cuando** el Administrador intenta desactivarla sin confirmación (`confirmarConOrdenesEnTransito = false` o ausente)
+- **Entonces** el sistema detiene la operación (`409 Conflict`) y advierte que existen órdenes en tránsito solicitando confirmación explícita.
+
+**Escenario 3: Confirmación explícita de desactivación con órdenes en tránsito**
+- **Dado que** el sistema advirtió sobre órdenes en tránsito en la tienda
+- **Cuando** el Administrador confirma la acción enviando `confirmarConOrdenesEnTransito = true`
+- **Entonces** el sistema actualiza la tienda a `"Inactiva"` (`200 OK`) preservando el historial.
+
+---
+
+### HU-10: Desactivar centro de distribución
+**Como** Administrador del sistema  
+**Quiero** desactivar un centro de distribución  
+**Para** reflejar que ya no está operativo y evitar que se le sigan asignando tiendas o recomendaciones de reposición.  
+
+#### Criterios de Aceptación
+**Escenario 1: Desactivación exitosa de CD sin tiendas asignadas**
+- **Dado que** el Administrador está autenticado y selecciona un CD activo sin tiendas en su zona de cobertura
+- **Cuando** envía la solicitud de desactivación (`activo = false`) a `PATCH /api/centros-distribucion/{id}/estado`
+- **Entonces** el sistema actualiza el estado del CD a `"Inactivo"` (`200 OK`) y conserva su historial.
+
+**Escenario 2: Advertencia por tiendas asignadas en cobertura (Flujo alternativo)**
+- **Dado que** el CD seleccionado abastece a una o más tiendas activas
+- **Cuando** el Administrador intenta desactivarlo sin enviar `confirmarConTiendasAsignadas = true`
+- **Entonces** el sistema rechaza la operación (`409 Conflict`) y advierte que el centro tiene tiendas asignadas.
+
+**Escenario 3: Confirmación explícita de desactivación con tiendas asignadas**
+- **Dado que** el Administrador decide continuar tras la advertencia de tiendas asignadas
+- **Cuando** envía `activo = false` junto con `confirmarConTiendasAsignadas = true`
+- **Entonces** el sistema marca el CD como `"Inactivo"` (`200 OK`) e impide que reciba nuevos ingresos de mercancía o recomendaciones.
+
+---
+
+### HU-13: Ajustar inventario de mi tienda
+**Como** Encargado de tienda  
+**Quiero** ajustar la cantidad registrada de un producto  
+**Para** que coincida con el conteo físico y evitar diferencias entre lo real y lo registrado en el sistema.  
+
+#### Criterios de Aceptación
+**Escenario 1: Ajuste exitoso de inventario en tienda**
+- **Dado que** el Encargado de Tienda está autenticado sobre su tienda asignada y el producto existe en su inventario
+- **Cuando** envía la nueva cantidad física (`nuevaCantidad >= 0`) a `POST /api/inventario/ajustes`
+- **Entonces** el sistema actualiza `cantidadActual` en el inventario con bloqueo transaccional (`201 Created`)
+- **Y** registra la auditoría del ajuste con la diferencia, la fecha y el usuario responsable.
+
+**Escenario 2: Rechazo por cantidad negativa (Flujo alternativo)**
+- **Dado que** el Encargado de Tienda ingresa una `nuevaCantidad` menor a cero
+- **Cuando** intenta guardar el ajuste
+- **Entonces** el sistema rechaza la petición (`400 Bad Request`) indicando que la nueva cantidad debe ser mayor o igual a cero y no modifica el inventario.
+
+**Escenario 3: Restricción de acceso a otra tienda (Flujo alternativo)**
+- **Dado que** un usuario intenta ajustar el inventario de una tienda que no tiene asignada
+- **Cuando** envía la solicitud
+- **Entonces** el sistema bloquea la operación (`403 Forbidden`).
+
+---
+
+### HU-15: Solicitar reposición manual
+**Como** Encargado de tienda  
+**Quiero** solicitar reposición de un producto cuando note que se está agotando  
+**Para** anticiparme antes de perder ventas.  
+
+#### Criterios de Aceptación
+**Escenario 1: Registro exitoso de solicitud de reposición**
+- **Dado que** el Encargado de Tienda está autenticado sobre su tienda activa y selecciona un producto existente
+- **Cuando** envía `productoId` y una `cantidad` válida (`>= 1`) a `POST /api/tiendas/{id}/solicitudes-reposicion`
+- **Entonces** el sistema registra la solicitud en estado `PENDIENTE` (`201 Created`)
+- **Y** la deja visible para el Planificador en `GET /api/solicitudes-reposicion`.
+
+**Escenario 2: Rechazo por cantidad faltante o inválida (Flujo alternativo)**
+- **Dado que** el Encargado de Tienda omite la cantidad o ingresa un valor menor a `1`
+- **Cuando** intenta enviar la solicitud de reposición
+- **Entonces** el sistema rechaza la petición (`400 Bad Request`) y no registra la solicitud.
+
+**Escenario 3: Rechazo por tienda inactiva (Flujo alternativo)**
+- **Dado que** la tienda se encuentra en estado `"Inactiva"`
+- **Cuando** se intenta registrar una solicitud de reposición manual
+- **Entonces** el sistema bloquea la operación (`409 Conflict`).
+
+---
+
+### HU-17: Ajustar inventario de mi centro de distribución
+**Como** Encargado de centro de distribución  
+**Quiero** ajustar la cantidad registrada de un producto  
+**Para** que coincida con el conteo físico de mi centro.  
+
+#### Criterios de Aceptación
+**Escenario 1: Ajuste exitoso de inventario en CD propio**
+- **Dado que** el Encargado de CD está autenticado como encargado asignado al centro y el producto está en su inventario
+- **Cuando** envía `productoId` y `nuevaCantidad >= 0` a `PATCH /api/centros-distribucion/{id}/inventario`
+- **Entonces** el sistema actualiza la cantidad en bodega (`200 OK`)
+- **Y** registra la auditoría del ajuste con diferencia, fecha y usuario responsable.
+
+**Escenario 2: Rechazo por cantidad negativa (Flujo alternativo)**
+- **Dado que** el Encargado de CD ingresa una `nuevaCantidad` negativa
+- **Cuando** envía la solicitud de ajuste
+- **Entonces** el sistema responde con `400 Bad Request` y no altera las existencias del CD.
+
+**Escenario 3: Restricción a usuarios no asignados al CD (Flujo alternativo)**
+- **Dado que** un usuario que no es el `ENCARGADO_CD` asignado intenta ajustar el inventario del centro
+- **Cuando** realiza la petición
+- **Entonces** el sistema deniega el acceso (`403 Forbidden`).
+
+---
+
+### HU-19: Consultar patrones de demanda por tienda y producto
+**Como** Planificador de cadena de suministro  
+**Quiero** ver el histórico de ventas de cada producto por tienda en un rango de fechas  
+**Para** identificar qué se vende más, en qué temporadas y qué tiendas tienen mayor o menor rotación.  
+
+#### Criterios de Aceptación
+**Escenario 1: Consulta y comparación de patrones de demanda entre tiendas**
+- **Dado que** el Planificador está autenticado y existen ventas registradas para el producto en el rango `[desde, hasta]`
+- **Cuando** consulta `GET /api/demanda/patrones` indicando `productoId`, una o más `tiendaIds`, `desde` y `hasta` (máximo 366 días y 50 tiendas)
+- **Entonces** el sistema retorna `200 OK` con la evolución diaria de unidades vendidas por tienda (completando con `0` los días sin ventas)
+- **Y** resalta en `tiendasMayorRotacion` y `tiendasMenorRotacion` las tiendas con mayor y menor volumen vendido.
+
+**Escenario 2: Rechazo por rango de fechas o límite de tiendas excedido (Flujo alternativo)**
+- **Dado que** el Planificador envía fechas invertidas (`desde > hasta`), un rango superior a `366` días o más de `50` tiendas distintas
+- **Cuando** realiza la consulta
+- **Entonces** el sistema rechaza la petición con `400 Bad Request`.
+
+**Escenario 3: Restricción por rol (Flujo alternativo)**
+- **Dado que** un usuario con rol distinto a `PLANIFICADOR` intenta consultar los patrones de demanda
+- **Cuando** envía la petición
+- **Entonces** el sistema deniega el acceso (`403 Forbidden`).
+
+---
+
+### HU-20: Crear recomendación de reposición
+**Como** Planificador de cadena de suministro  
+**Quiero** crear una recomendación de reposición indicando producto, cantidad, centro de distribución de origen y tienda de destino  
+**Para** decidir con criterio qué trasladar y hacia dónde a partir del inventario consolidado.  
+
+#### Criterios de Aceptación
+**Escenario 1: Creación exitosa de recomendación dentro de cobertura**
+- **Dado que** el Planificador está autenticado, el producto/CD/tienda están activos, el CD pertenece a la zona de cobertura de la tienda y cuenta con stock suficiente
+- **Cuando** envía la solicitud a `POST /api/recomendaciones-reposicion`
+- **Entonces** el sistema registra la recomendación en estado `PROPUESTA` (`201 Created`).
+
+**Escenario 2: Rechazo por stock insuficiente en el CD de origen (Flujo alternativo)**
+- **Dado que** la cantidad solicitada supera las existencias disponibles del producto en el CD de origen
+- **Cuando** el Planificador intenta crear la recomendación
+- **Entonces** el sistema bloquea la creación (`400 Bad Request`) informando el stock disponible y no guarda la propuesta.
+
+**Escenario 3: Advertencia y confirmación cuando el CD está fuera de cobertura (Flujo alternativo)**
+- **Dado que** el CD seleccionado no cubre a la tienda destino
+- **Cuando** el Planificador envía la solicitud sin confirmación (`confirmarFueraDeCobertura = false`)
+- **Entonces** el sistema advierte la inconsistencia (`409 Conflict`)
+- **Y** si el Planificador reenvía con `confirmarFueraDeCobertura = true`, registra la recomendación en estado `PROPUESTA` marcando `fueraDeCobertura = true`.
+
+---
+
+### HU-21: Aprobar, ajustar o rechazar una recomendación de reposición
+**Como** Planificador de cadena de suministro  
+**Quiero** aprobar, ajustar o rechazar una recomendación de reposición antes de que se convierta en una orden  
+**Para** mantener control sobre los traslados de mercancía.  
+
+#### Criterios de Aceptación
+**Escenario 1: Aprobación directa de recomendación**
+- **Dado que** existe una recomendación en estado `PROPUESTA` y el CD de origen tiene stock suficiente
+- **Cuando** el Planificador la aprueba en `PATCH /api/recomendaciones-reposicion/{id}/aprobar`
+- **Entonces** el sistema cambia la recomendación a `APROBADA`, genera una orden de reposición en estado `APROBADA` (`200 OK`) y registra el usuario y la fecha de resolución.
+
+**Escenario 2: Aprobación con ajuste de cantidad o CD de origen**
+- **Dado que** existe una recomendación en estado `PROPUESTA`
+- **Cuando** el Planificador envía `cantidadAjustada` o un nuevo `centroDistribucionOrigenId` válido al aprobar
+- **Entonces** el sistema valida el stock del CD final, genera la orden de reposición `APROBADA` con los valores ajustados (`200 OK`) y conserva trazabilidad de la propuesta original.
+
+**Escenario 3: Rechazo con motivo obligatorio**
+- **Dado que** existe una recomendación en estado `PROPUESTA`
+- **Cuando** el Planificador la rechaza en `PATCH /api/recomendaciones-reposicion/{id}/rechazar` indicando un `motivo` no vacío
+- **Entonces** el sistema marca la recomendación como `RECHAZADA` (`200 OK`), guarda el motivo y el responsable, y **no** genera ninguna orden de reposición.
+
+---
+
+### HU-27: Reporte de rotación de productos por tienda
+**Como** Planificador de cadena de suministro  
+**Quiero** generar y exportar un reporte de rotación de productos por tienda con métricas como unidades vendidas y tiempo promedio en inventario  
+**Para** identificar cuáles productos rotan rápido y cuáles casi no se venden.  
+
+#### Criterios de Aceptación
+**Escenario 1: Generación de reporte de rotación por tienda y rango de fechas**
+- **Dado que** el Planificador está autenticado y selecciona una tienda y un rango de fechas `[desde, hasta]`
+- **Cuando** consulta `GET /api/reportes/rotacion`
+- **Entonces** el sistema retorna `200 OK` con las métricas por producto (unidades vendidas, tiempo promedio en inventario y clasificación de rotación).
+
+**Escenario 2: Exportación del reporte a archivo descargable**
+- **Dado que** el Planificador visualiza o solicita el reporte de rotación para un rango de fechas válido
+- **Cuando** solicita la exportación en `GET /api/reportes/rotacion/exportar`
+- **Entonces** el sistema genera y descarga el archivo del reporte (`200 OK`) con los datos filtrados.
+
+**Escenario 3: Parámetros de fecha inválidos o rol no autorizado (Flujo alternativo)**
+- **Dado que** se envía un rango con `desde > hasta` o accede un usuario sin rol `PLANIFICADOR`
+- **Cuando** se solicita el reporte o su exportación
+- **Entonces** el sistema rechaza la petición (`400 Bad Request` o `403 Forbidden` respectivamente).
+
+---
+
+### HU-ACC: Modo de alto contraste (Accesibilidad — WCAG 2.2 AA)
+**Como** Usuario del sistema con baja visión o sensibilidad al contraste  
+**Quiero** activar un modo de alto contraste en la interfaz web  
+**Para** distinguir claramente textos, botones, alertas y formularios cumpliendo con los criterios de accesibilidad WCAG 2.2 AA.  
+
+#### Criterios de Aceptación
+**Escenario 1: Activación del modo de alto contraste desde la interfaz**
+- **Dado que** el usuario se encuentra autenticado o en la aplicación web de OptiWay
+- **Cuando** activa el control de **Modo de alto contraste** (accesible también mediante teclado)
+- **Entonces** la interfaz aplica de inmediato la paleta de alto contraste en textos, fondos, bordes y estados de foco manteniendo legibilidad según WCAG 2.2 AA.
+
+**Escenario 2: Persistencia de la preferencia de accesibilidad**
+- **Dado que** el usuario activó el modo de alto contraste en su sesión
+- **Cuando** navega entre distintos módulos o recarga la página
+- **Entonces** el sistema conserva activo el modo de alto contraste hasta que el usuario decida desactivarlo.
+
+**Escenario 3: Desactivación y retorno al tema estándar**
+- **Dado que** el modo de alto contraste se encuentra activo
+- **Cuando** el usuario pulsa nuevamente el control para desactivarlo
+- **Entonces** la interfaz restaura de forma inmediata la paleta visual estándar sin perder el estado de la pantalla actual.
 
 ---
 
@@ -213,11 +439,33 @@
 <a id="10-identificacion-de-vulnerabilidades-del-sistema"></a>
 ## 10. Identificación de Vulnerabilidades del Sistema (Daniel)
 
-> *(Requerimiento de Fábrica Escuela: documentar las vulnerabilidades identificadas en el sistema, su nivel de riesgo, el mecanismo de mitigación implementado o planificado y su trazabilidad.)*
+El proyecto incorpora mecanismos de autenticación, autorización (RBAC / JWT) y análisis automatizado de seguridad estático/dependencias (SCA) y dinámico (DAST).
 
-| ID | Vulnerabilidad Identificada | Componente Afectado | Severidad | Mitigación / Control Aplicado | Estado |
-|:--:|----------------------------|---------------------|:---------:|-------------------------------|:------:|
-| VUL-01 | *(Ej. Exposición de endpoints sin validación de rol / fuerza bruta / etc.)* | *(Componente)* | Alta / Media / Baja | *(Medida aplicada)* | Mitigada / En progreso |
+<a id="101-analisis-de-dependencias-sca"></a>
+### 10.1 Análisis de Dependencias (SCA)
+- **Herramienta utilizada:** **OWASP Dependency-Check** para analizar las dependencias declaradas del proyecto.
+- **Alcance del informe:** El informe generado documenta las dependencias examinadas y los resultados obtenidos a partir de las fuentes de vulnerabilidades consultadas (NVD / CVE).
+- **Criterio de interpretación:** El resultado del análisis no debe interpretarse como una garantía absoluta de ausencia de vulnerabilidades, sino como una línea base auditable del estado de las librerías.
+
+<a id="102-analisis-dinamico-dast"></a>
+### 10.2 Análisis Dinámico (DAST)
+- **Herramienta utilizada:** **OWASP ZAP** para ejecutar pruebas dinámicas de seguridad directamente sobre los endpoints del backend.
+- **Trazabilidad:** Se conservaron informes **inicial** y **final** para documentar la evolución de los resultados y las alertas detectadas.
+- **Gestión de hallazgos:** Los hallazgos detectados deben evaluarse y corregirse según su impacto y prioridad. La existencia de un informe final no implica que todos los hallazgos estén resueltos, sino el estado documentado al cierre del análisis.
+
+<a id="103-matriz-de-hallazgos-y-mitigacion"></a>
+### 10.3 Matriz de Hallazgos y Mitigación
+
+| ID | Vulnerabilidad / Alerta Identificada | Origen (SCA / DAST) | Componente Afectado | Severidad | Mitigación / Acción | Estado |
+|:--:|--------------------------------------|:-------------------:|---------------------|:---------:|---------------------|:------:|
+| VUL-01 | *(Registrar hallazgo relevante del informe)* | SCA / DAST | *(Componente / Endpoint)* | Alta / Media / Baja | *(Medida aplicada o planificada)* | Mitigada / En seguimiento |
+
+<a id="104-evidencias-de-seguridad"></a>
+### 10.4 Evidencias de Seguridad
+Los informes completos de análisis de seguridad se encuentran almacenados en la carpeta [`evidencias/seguridad/`](https://github.com/Empresa-Real/OptiWay-Backend/tree/main/evidencias/seguridad):
+- **Informe SCA (OWASP Dependency-Check):** [`Evidencia_SCA_OWASP_Dependency_Check_OptiWay.html`](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/evidencias/seguridad/Evidencia_SCA_OWASP_Dependency_Check_OptiWay.html)
+- **Informe DAST Inicial (OWASP ZAP):** [`Evidencia_DAST_OWASP_ZAP_OptiWay_Inicial.html`](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/evidencias/seguridad/Evidencia_DAST_OWASP_ZAP_OptiWay_Inicial.html)
+- **Informe DAST Final (OWASP ZAP):** [`Evidencia_DAST_OWASP_ZAP_OptiWay_Final.html`](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/evidencias/seguridad/Evidencia_DAST_OWASP_ZAP_OptiWay_Final.html)
 
 ---
 
@@ -274,12 +522,16 @@
 ## 14. Evidencias
 
 ### 14.1 Artefactos del Sprint 3 y Cierre del Proyecto
-- **Repositorio en GitHub Actualizado (Emanuel):** [https://github.com/ema28pro/OptiWay-Backend](https://github.com/ema28pro/OptiWay-Backend)
+- **Repositorio en GitHub Actualizado (Emanuel):** [https://github.com/Empresa-Real/OptiWay-Backend](https://github.com/Empresa-Real/OptiWay-Backend)
 - **Commits y Milestone Final:** `(Insertar enlace al Milestone final y commits del Sprint 3)`
 - **Tablero de Historias y Casos de Prueba (Azure DevOps):** [FabricaEscuela-EBP06 Team Stories Backlog](https://dev.azure.com/FabricaEscuela-2026-2/FabricaEscuela-EBP06/_backlogs/backlog/FabricaEscuela-EBP06%20Team/Stories)
 - **Video de Sustentación Sprint 3 (Daniel):** `(Insertar enlace)`
 
 ### 14.2 Diagramas Refinados (Sprints 1, 2 y 3)
+- **Modelo C4 Refinado (Sintaxis, Actores y Componentes — Daniel):**
+  - **Nivel 1 — Contexto:** [C4-Contexto.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Contexto.svg) ([fuente `.puml`](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Contexto.puml))
+  - **Nivel 2 — Contenedores:** [C4-Contenedores.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Contenedores.svg) ([fuente `.puml`](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Contenedores.puml))
+  - **Nivel 3 — Componentes Backend:** [C4-Componentes-Backend.svg](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/imagenes/C4-Componentes-Backend.svg) ([fuente `.puml`](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/diagramas/c4/C4-Componentes-Backend.puml))
 - **Diagrama de Procesos BPMN 2.0 (Sprints 1, 2 y 3):** `(Insertar enlace)`
 - **Diagrama de Clases Refinado (SOLID, Patrones, Secuencias y Máquina de Estados) (Cristian):** `(Insertar enlace)`
 - **Diagrama de Componentes (Mateo):** `(Insertar enlace)`
@@ -290,9 +542,10 @@
 ### 14.3 Documentación del Sistema (Fábrica Escuela)
 - **Documentación Interactiva API (Swagger UI):** [https://optiway-backend.onrender.com/docs](https://optiway-backend.onrender.com/docs)
 - **Documentación Técnica en Repositorio (`docs/`) (Daniel):**
-  - [Arquitectura Hexagonal](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/Hexagonal-Arquitecture.md)
-  - [Estructura y Funcionamiento de BD](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/How-Work-DB.md)
-  - [Gestión de Deuda Técnica](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/deudaTecnica.md)
-  - [Changelog del Proyecto](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/CHANGELOG.md)
-  - [Documentación de Pruebas (`docs/tests/README.md`)](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/tests/README.md)
-  - *(Agregar aquí cualquier nuevo documento del sistema generado para el cierre, p. ej. manual técnico / de usuario / reporte de vulnerabilidades.)*
+  - [Arquitectura Hexagonal](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/Hexagonal-Arquitecture.md)
+  - [Estructura y Funcionamiento de BD](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/How-Work-DB.md)
+  - [Gestión de Deuda Técnica](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/deudaTecnica.md)
+  - [Changelog del Proyecto](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/CHANGELOG.md)
+  - [Documentación de Pruebas (`docs/tests/README.md`)](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/tests/README.md)
+  - [Documentación del Sistema (`docs/Documentacion-del-Sistema-OptiWay.md`)](https://github.com/Empresa-Real/OptiWay-Backend/blob/main/docs/Documentacion-del-Sistema-OptiWay.md)
+  - [Evidencias de Seguridad SCA y DAST (`evidencias/seguridad/`)](https://github.com/Empresa-Real/OptiWay-Backend/tree/main/evidencias/seguridad)
