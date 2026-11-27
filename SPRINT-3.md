@@ -353,20 +353,11 @@ A continuación se detallan las **10 Historias de Usuario** del Sprint 3 (**9 fu
 > - Detallar los **métodos concretos** y el **manejo de errores** (flujos alternativos / excepciones).
 > - **Consistencia obligatoria:** Todos los métodos que aparezcan en los diagramas de secuencia deben existir modelados en el **Diagrama de Clases**.
 
-### 6.1 HU-XX — `(Nombre de la HU)`
-- **Escenario analizado:** *(Describir el caso de uso representado y los objetos principales participantes.)*
-- **Métodos / mensajes clave modelados en el Diagrama de Clases:**
-  - `ObjetoA.metodo1(...)`
-  - `ObjetoB.metodo2(...)`
-- **Enlace / Diagrama:** `(Insertar diagrama de secuencia HU-XX)`
+### 6.1 HU-13 — `Ajustar inventario de tienda`
+https://drive.google.com/file/d/15oYhnVVPdIZXbbElXcWoSFaf02SHSbsx/view?usp=sharing
 
-### 6.2 HU-YY — `(Nombre de la HU)`
-- **Escenario analizado:** *(Describir el caso de uso representado y los objetos principales participantes.)*
-- **Métodos / mensajes clave modelados en el Diagrama de Clases:**
-  - `...`
-- **Enlace / Diagrama:** `(Insertar diagrama de secuencia HU-YY)`
-
-*(Replicar una subsección por cada Historia de Usuario del Sprint 3.)*
+### 6.2 HU-19 — `Consultar patrones de demanda`
+https://drive.google.com/file/d/1WiY0dnwesiuLOwtfea1d-UN-QMzBvaUW/view?usp=sharing
 
 ### HU-21 — Aprobar, ajustar o rechazar una recomendación de reposición
 - **Enlace al Diagrama:** [Diagrama de Secuencia HU-21](https://drive.google.com/file/d/15l2BMIB5-MfzaF-rsZxvcaSUzCyF72ZO/view?usp=sharing)
