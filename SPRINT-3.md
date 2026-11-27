@@ -61,7 +61,7 @@
 - *(Insertar imagen del diagrama BPMN actualizado.)*
 
 <a id="23-diagrama-de-clases-actualizado-y-corregido"></a>
-### 2.3 Diagrama de Clases Actualizado y Corregido (SOLID y Patrones)
+### 2.3 Diagrama de Clases Actualizado y Corregido (SOLID y Patrones) (Cristian)
 
 - **Descripción de ajustes realizados:**
   - Inclusión de los métodos identificados en los **Diagramas de Secuencias**.
@@ -96,7 +96,7 @@
 ---
 
 <a id="4-diagrama-de-componentes"></a>
-## 4. Diagrama de Componentes
+## 4. Diagrama de Componentes (Mateo)
 
 ### 4.1 Descripción
 *(Explicar la interacción entre módulos de la Arquitectura Hexagonal: adaptadores de entrada REST, puertos de entrada, servicios de aplicación, modelo de dominio, puertos de salida y adaptadores de persistencia/autenticación.)*
@@ -108,7 +108,7 @@
 ---
 
 <a id="5-diagrama-de-despliegue"></a>
-## 5. Diagrama de Despliegue
+## 5. Diagrama de Despliegue (Mateo)
 
 ### 5.1 Infraestructura Propuesta (Refinamiento Completo)
 *(Describir nodos, servidores, contenedores, servicios gestionados en la nube —Vercel, Render, PostgreSQL/Supabase—, protocolos de comunicación y entorno de ejecución completo para el proyecto.)*
@@ -120,7 +120,7 @@
 ---
 
 <a id="6-diagramas-de-secuencias"></a>
-## 6. Diagramas de Secuencias
+## 6. Diagramas de Secuencias (Cada dueño de HU; consolida Emanuel)
 
 > **Reglas de elaboración y rúbrica:**
 > - Incluir **un diagrama de secuencias por cada Historia de Usuario funcional del Sprint 3** (no del sistema completo).
@@ -146,7 +146,7 @@
 ---
 
 <a id="7-maquina-de-estados"></a>
-## 7. Máquina de Estados
+## 7. Máquina de Estados (Cristian)
 
 > **Reglas de elaboración y rúbrica:**
 > - Mínimo **una máquina de estados por objeto/entidad interesante** del sistema (**NO** por historia de usuario).
@@ -169,7 +169,7 @@
 ---
 
 <a id="8-aplicacion-de-patron-de-diseno"></a>
-## 8. Aplicación de Patrón de Diseño
+## 8. Aplicación de Patrón de Diseño (Cristian)
 
 > **Reglas de elaboración:** Reportar **un único patrón de diseño** pertinente al dominio, incluyendo: fragmento del Diagrama de Clases donde se aplicó, explicación técnica y evidencia de funcionamiento en el prototipo.
 
@@ -211,7 +211,7 @@
 ---
 
 <a id="10-identificacion-de-vulnerabilidades-del-sistema"></a>
-## 10. Identificación de Vulnerabilidades del Sistema
+## 10. Identificación de Vulnerabilidades del Sistema (Daniel)
 
 > *(Requerimiento de Fábrica Escuela: documentar las vulnerabilidades identificadas en el sistema, su nivel de riesgo, el mecanismo de mitigación implementado o planificado y su trazabilidad.)*
 
@@ -222,7 +222,7 @@
 ---
 
 <a id="11-casos-de-prueba"></a>
-## 11. Casos de Prueba
+## 11. Casos de Prueba (3 casos por HU: cada dueño de HU; matriz consolidada: Daniel; documentación de pruebas: Emanuel)
 
 > **Reglas de elaboración y rúbrica:**
 > - Diseñar **y ejecutar** por lo menos **3 casos de prueba por cada Historia de Usuario funcional del Sprint 3** (**las historias de seguridad HUS quedan excluidas**, ya que corresponden a la materia de Calidad).
@@ -274,22 +274,22 @@
 ## 14. Evidencias
 
 ### 14.1 Artefactos del Sprint 3 y Cierre del Proyecto
-- **Repositorio en GitHub Actualizado:** [https://github.com/ema28pro/OptiWay-Backend](https://github.com/ema28pro/OptiWay-Backend)
+- **Repositorio en GitHub Actualizado (Emanuel):** [https://github.com/ema28pro/OptiWay-Backend](https://github.com/ema28pro/OptiWay-Backend)
 - **Commits y Milestone Final:** `(Insertar enlace al Milestone final y commits del Sprint 3)`
 - **Tablero de Historias y Casos de Prueba (Azure DevOps):** [FabricaEscuela-EBP06 Team Stories Backlog](https://dev.azure.com/FabricaEscuela-2026-2/FabricaEscuela-EBP06/_backlogs/backlog/FabricaEscuela-EBP06%20Team/Stories)
-- **Video de Sustentación Sprint 3:** `(Insertar enlace)`
+- **Video de Sustentación Sprint 3 (Daniel):** `(Insertar enlace)`
 
 ### 14.2 Diagramas Refinados (Sprints 1, 2 y 3)
 - **Diagrama de Procesos BPMN 2.0 (Sprints 1, 2 y 3):** `(Insertar enlace)`
-- **Diagrama de Clases Refinado (SOLID, Patrones, Secuencias y Máquina de Estados):** `(Insertar enlace)`
-- **Diagrama de Componentes:** `(Insertar enlace)`
-- **Diagrama de Despliegue Completo Refinado:** `(Insertar enlace)`
-- **Diagramas de Secuencias (por HU):** `(Insertar enlace)`
-- **Diagrama de Máquina de Estados:** `(Insertar enlace)`
+- **Diagrama de Clases Refinado (SOLID, Patrones, Secuencias y Máquina de Estados) (Cristian):** `(Insertar enlace)`
+- **Diagrama de Componentes (Mateo):** `(Insertar enlace)`
+- **Diagrama de Despliegue Completo Refinado (Mateo):** `(Insertar enlace)`
+- **Diagramas de Secuencias por HU (Cada dueño de HU; consolida Emanuel):** `(Insertar enlace)`
+- **Diagrama de Máquina de Estados (Cristian):** `(Insertar enlace)`
 
 ### 14.3 Documentación del Sistema (Fábrica Escuela)
 - **Documentación Interactiva API (Swagger UI):** [https://optiway-backend.onrender.com/docs](https://optiway-backend.onrender.com/docs)
-- **Documentación Técnica en Repositorio (`docs/`):**
+- **Documentación Técnica en Repositorio (`docs/`) (Daniel):**
   - [Arquitectura Hexagonal](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/Hexagonal-Arquitecture.md)
   - [Estructura y Funcionamiento de BD](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/How-Work-DB.md)
   - [Gestión de Deuda Técnica](https://github.com/ema28pro/OptiWay-Backend/blob/main/docs/deudaTecnica.md)
