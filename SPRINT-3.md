@@ -377,15 +377,41 @@ https://drive.google.com/file/d/1WiY0dnwesiuLOwtfea1d-UN-QMzBvaUW/view?usp=shari
 > - Las funciones/métodos que ejecutan los cambios de estado deben quedar modelados en el **Diagrama de Clases**.
 
 ### 7.1 Entidad Analizada
-- **Objeto / Entidad seleccionada:** *(Ej. Orden de Reposición / Solicitud de Transferencia / Producto / Usuario)*
-- **Descripción de estados y transiciones:** *(Explicar cada estado, evento disparador, condición de guarda y efecto.)*
+- **Objeto / Entidad seleccionada:** *OrdenReposicion (entidad de dominio del ciclo de reposición de inventario en OptiWay)*
+- **Descripción de estados y transiciones:** **Estado inicial ([*]) $\rightarrow$ PENDIENTE:** Se crea la orden de reposición (crearOrden(...)) con cantidad, origen, destino y ventana de tiempo límite de confirmación (fechaLimiteConfirmacion)
+
+**Atributos del estado:** cantidadSolicitada, origenId, destinoId, fechaLimiteConfirmacion.
+
+**Actividades internas (UML 2.5): entry / registrarPendienteYPlazo(), do / esperarConfirmacionDentroDelPlazo(), exit / limpiarEsperaConfirmacion().
+
+**PENDIENTE $\rightarrow$ APROBADA:** Evento confirmar() con guarda [confirmacionExplicita && ahora <= fechaLimiteConfirmacion && stockDisponible]. Requiere confirmación explícita dentro del plazo máximo; no basta con el paso del tiempo. Efecto: aprobar la orden, registrar responsable/fecha y habilitar el despacho/recepción.
+
+**PENDIENTE $\rightarrow$ CANCELADA:** Evento cancelar(motivo) con guarda [motivoValido]. Permite cancelar directamente estando en PENDIENTE (y sin requerir confirmación de ejecución posterior). Efecto: registrar motivo y fecha de cancelación.
+
+**PENDIENTE $\rightarrow$ VENCIDA:** Evento vencerPlazo() con guarda [ahora > fechaLimiteConfirmacion && !confirmacionExplicita]. Se dispara cuando expira el tiempo máximo de confirmación sin que exista confirmación explícita. Efecto: marcar la orden como vencida.
+
+**PENDIENTE $\rightarrow$ INACTIVA:** Evento desactivar(motivo) con guarda [confirmacionExplicita]. Suspende temporalmente la orden mientras se resuelve una pausa operativa. Efecto: registrar motivo de inactividad y suspender la gestión activa.
+
+**INACTIVA $\rightarrow$ PENDIENTE:** Evento activar() con guarda [confirmacionExplicita && ahora <= fechaLimiteConfirmacion]. Reactiva la orden suspendida si sigue dentro del plazo y cuenta con confirmación explícita.
+
+**VENCIDA $\rightarrow$ PENDIENTE:** Evento reactivar(nuevaFechaLimite) con guarda [confirmacionExplicita && stockDisponible]. Reabre la orden vencida asignando una nueva ventana de confirmación y confirmando explícitamente.
+
+**APROBADA $\rightarrow$ COMPLETADA:** Evento completarRecepcion() con guarda [confirmacionExplicita && recepcionCompletaConfirmada]. Cierra operativamente la orden al confirmarse la recepción completa.
+
+**Estados finales ([*]) desde estados terminales:** COMPLETADA y CANCELADA actúan como estados terminales del ciclo de vida y transicionan hacia el pseudostado final ([*])*
+
 - **Funciones de cambio de estado agregadas al Diagrama de Clases:**
-  - `metodoCambioEstado1()` — *(Estado origen $\rightarrow$ Estado destino)*
-  - `metodoCambioEstado2()` — *(Estado origen $\rightarrow$ Estado destino)*
+  - `metodoCambioEstado1()` — *confirmar() — (PENDIENTE $\rightarrow$ APROBADA)*
+  - `metodoCambioEstado2()` — *cancelar() — (PENDIENTE $\rightarrow$ CANCELADA)*
+ - `metodoCambioEstado3()`  — *vencerPlazo() — (PENDIENTE $\rightarrow$ VENCIDA)*
+ - `metodoCambioEstado4()`  —*desactivar() — (PENDIENTE $\rightarrow$ INACTIVA)*  
+ - `metodoCambioEstado5()`  —*activar() — (INACTIVA $\rightarrow$ PENDIENTE)*
+ - `metodoCambioEstado6()`  —*reactivar() — (VENCIDA $\rightarrow$ PENDIENTE)*
+ - `metodoCambioEstado7()` —*completarRecepcion() — (APROBADA $\rightarrow$ COMPLETADA)*
 
 ### 7.2 Diagrama de Máquina de Estados
-- **Enlace al Diagrama:** `(Insertar enlace)`
-- *(Insertar diagrama.)*
+- **Enlace al Diagrama:** `https://drive.google.com/file/d/1PwIAFPJV-biujh5J_x5agmIdl_Coaqsg/view?usp=sharing`
+
 
 ---
 
