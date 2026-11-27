@@ -504,7 +504,8 @@ private void validarCapacidadMaxima(CentroDistribucion cd, int cantidadIngreso) 
 - Asimismo, en el Sprint 3 se emplean identificadores explícitos como findByTiendaIdAndProductoIdForUpdate, buscarVentasPorProductoYTiendasEnPeriodo y obtenerPropuestaPendiente que reflejan el dominio de inventario, demanda y reposición.   
 - **Métodos pequeños y enfocados:** registrarIngreso(...) actúa como orquestador de alto nivel de la transacción, delegando reglas puntuales a métodos privados acotados (validarCantidad y validarCapacidadMaxima) y comportamientos de dominio a las entidades (InventarioCd.sumarCantidad, IngresoMercancia.crear).
 - En los demás flujos del Sprint 3 se mantiene este mismo enfoque, separando validación de comandos (validarCommand), cálculo de totales por tienda (tiendasConTotal) y resolución de propuestas pendientes (obtenerPropuestaPendiente).   
-- **Eliminación de duplicidad:**Las reglas de validación de cantidad y capacidad máxima del centro de distribución se concentran en métodos auxiliares reutilizables dentro del servicio y en la entidad CentroDistribucion, evitando repetir verificaciones de límites o inicialización de saldos en controladores o adaptadores. 
+
+- **Eliminación de duplicidad:** Las reglas de validación de cantidad y capacidad máxima del centro de distribución se concentran en métodos auxiliares reutilizables dentro del servicio y en la entidad CentroDistribucion, evitando repetir verificaciones de límites o inicialización de saldos en controladores o adaptadores. 
 - De forma similar, tiendasConTotal en ConsultarPatronesDemandaService centraliza el cálculo y la detección de empates en ambos extremos sin duplicar lógica de agregación.
 - *Principios SOLID aplicados en Sprint 3:
  
@@ -521,7 +522,89 @@ private void validarCapacidadMaxima(CentroDistribucion cd, int cantidadIngreso) 
 *(Insertar fragmentos de código representativos.)*
 
 ```java
-// Insertar fragmento de refactorización o código limpio del Sprint 3
+// @Service
+public class IngresoMercanciaService implements RegistrarIngresoUseCase {
+
+    private final CentroDistribucionPort centroDistribucionPort;
+    private final AutorizacionPort autorizacionPort;
+    private final ProductoPort productoPort;
+    private final InventarioCdRepositoryPort inventarioCdRepositoryPort;
+    private final IngresoMercanciaRepositoryPort ingresoMercanciaRepositoryPort;
+
+    public IngresoMercanciaService(
+            CentroDistribucionPort centroDistribucionPort,
+            AutorizacionPort autorizacionPort,
+            ProductoPort productoPort,
+            InventarioCdRepositoryPort inventarioCdRepositoryPort,
+            IngresoMercanciaRepositoryPort ingresoMercanciaRepositoryPort) {
+        this.centroDistribucionPort = centroDistribucionPort;
+        this.autorizacionPort = autorizacionPort;
+        this.productoPort = productoPort;
+        this.inventarioCdRepositoryPort = inventarioCdRepositoryPort;
+        this.ingresoMercanciaRepositoryPort = ingresoMercanciaRepositoryPort;
+    }
+
+    @Override
+    @Transactional
+    public IngresoMercanciaResponse registrarIngreso(RegistrarIngresoCommand command) {
+        validarCantidad(command.cantidad());
+
+        CentroDistribucion centroDistribucion = obtenerCentroDistribucion(command.centroDistribucionId());
+        autorizacionPort.validarAccesoCD(command.usuarioId(), centroDistribucion.getId());
+        Producto producto = obtenerProducto(command.productoId());
+
+        int stockActualTotal = inventarioCdRepositoryPort.calcularStockTotalPorCd(centroDistribucion.getId());
+        validarCapacidadMaxima(centroDistribucion, stockActualTotal, command.cantidad());
+
+        InventarioCd inventarioActualizado = actualizarInventarioConBloqueo(
+                centroDistribucion.getId(),
+                producto.getId(),
+                command.cantidad()
+        );
+
+        IngresoMercancia ingresoGuardado = ingresoMercanciaRepositoryPort.guardar(
+                IngresoMercancia.crear(
+                        centroDistribucion.getId(),
+                        producto.getId(),
+                        command.cantidad(),
+                        command.usuarioId()
+                )
+        );
+
+        return IngresoMercanciaResponse.from(ingresoGuardado, inventarioActualizado);
+    }
+
+    private void validarCantidad(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad ingresada debe ser mayor que cero");
+        }
+    }
+
+    private CentroDistribucion obtenerCentroDistribucion(Long centroDistribucionId) {
+        return centroDistribucionPort.buscarPorId(centroDistribucionId)
+                .orElseThrow(() -> new IllegalArgumentException("Centro de distribución no encontrado"));
+    }
+
+    private Producto obtenerProducto(Long productoId) {
+        return productoPort.buscarPorId(productoId)
+                .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado"));
+    }
+
+    private void validarCapacidadMaxima(CentroDistribucion cd, int stockActualTotal, int cantidadIngreso) {
+        if (!cd.soportaIngreso(stockActualTotal, cantidadIngreso)) {
+            throw new IllegalStateException("La cantidad supera la capacidad máxima del centro de distribución");
+        }
+    }
+
+    private InventarioCd actualizarInventarioConBloqueo(Long cdId, Long productoId, int cantidadIngreso) {
+        InventarioCd inventario = inventarioCdRepositoryPort
+                .findByCdIdAndProductoIdForUpdate(cdId, productoId)
+                .orElseGet(() -> InventarioCd.inicializar(cdId, productoId, 0));
+
+        inventario.sumarCantidad(cantidadIngreso);
+        return inventarioCdRepositoryPort.save(inventario);
+    }
+}
 ```
 
 ---
